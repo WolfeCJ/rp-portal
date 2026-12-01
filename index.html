@@ -6,116 +6,249 @@
 <title>Rice Pegher — Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 :root {
-  --navy: #0D1B2A; --navy-2: #152336; --navy-3: #1E3148;
-  --gold: #E8C99A; --gold-2: #D4A96A; --gold-3: #C49050;
-  --off-white: #F5F2ED; --text: #0D1B2A; --muted: #6B7E94;
-  --border: #D8DFE8; --success: #2D7A5F; --success-bg: #EBF7F2;
-  --error: #B84040; --purchase: #3A6BA8; --purchase-bg: #EBF1FA;
-  --bg: #ECEAE5;
+  --navy:    #0D1B2A;
+  --navy-2:  #152336;
+  --navy-3:  #1E3148;
+  --gold:    #E8C99A;
+  --gold-2:  #D4A96A;
+  --gold-3:  #C49050;
+  --off:     #F5F2ED;
+  --muted:   rgba(232,201,154,0.45);
+  --border:  rgba(232,201,154,0.12);
+  --success: #2D7A5F;
+  --error-c: #B84040;
 }
-html { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-body { min-height: 100vh; }
 
-/* HEADER */
-header {
+html, body {
+  min-height: 100vh;
+  font-family: 'DM Sans', system-ui, sans-serif;
   background: var(--navy);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* background texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8C99A' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,201,154,0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(232,201,154,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(232,201,154,0.04) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-2) 30%, var(--gold) 50%, var(--gold-2) 70%, transparent);
+  z-index: 10;
+}
+
+/* ── PAGES ── */
+.page { display: none; position: relative; z-index: 1; min-height: 100vh; }
+.page.active { display: flex; flex-direction: column; }
+
+/* ── HOME PAGE ── */
+#home {
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 60px;
+}
+
+.hero {
   display: flex; flex-direction: column; align-items: center;
-  padding: 36px 24px 24px; position: relative; overflow: hidden;
+  text-align: center; margin-bottom: 56px;
 }
-header::before {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232,201,154,0.6) 50%, transparent);
+.logo-mark {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, rgba(232,201,154,0.12), rgba(232,201,154,0.06));
+  border: 1px solid rgba(232,201,154,0.2);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
 }
-.wordmark { font-size: 18px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
-.wordmark-sub { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232,201,154,0.4); margin-top: 3px; }
-.header-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.14);
-  border-radius: 20px; padding: 5px 12px; margin-top: 10px;
+.wordmark {
+  font-size: clamp(22px, 5vw, 30px); font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.1;
+  background: linear-gradient(135deg, #F5E0B8 0%, #E8C99A 40%, #C9A05A 70%, #E8C99A 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(232,201,154,0.35));
+  margin-bottom: 8px;
 }
-.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-2); animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.4)} }
-.pill-text { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,201,154,0.55); }
-
-main { max-width: 480px; margin: 0 auto; padding: 20px 14px 72px; }
-
-/* SCREENS */
-.screen { display: none; }
-.screen.active { display: block; }
-
-/* LANDING */
-.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.eyebrow-line { flex: 1; height: 1px; background: rgba(13,27,42,0.1); }
-.eyebrow-text { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(13,27,42,0.3); }
-
-.option-card {
-  background: white; border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(13,27,42,0.06), 0 6px 24px rgba(13,27,42,0.08);
-  border: 1.5px solid transparent; cursor: pointer;
-  display: flex; align-items: center; padding: 0;
-  transition: box-shadow 0.18s, border-color 0.18s, transform 0.12s;
-  text-align: left; width: 100%; font-family: inherit; overflow: hidden; margin-bottom: 10px;
+.wordmark-sub {
+  font-size: 13px; font-weight: 400; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
 }
-.option-card:hover { box-shadow: 0 4px 20px rgba(13,27,42,0.14); transform: translateY(-2px); }
-.option-card.supply { border-color: rgba(212,169,106,0.25); }
-.option-card.supply:hover { border-color: rgba(212,169,106,0.6); }
-.option-card.purchase { border-color: rgba(58,107,168,0.2); }
-.option-card.purchase:hover { border-color: rgba(58,107,168,0.5); }
-.option-card.manager-card { border-color: rgba(13,27,42,0.12); }
-.option-card.manager-card:hover { border-color: rgba(13,27,42,0.4); }
-.option-accent { width: 5px; align-self: stretch; flex-shrink: 0; }
-.option-card.supply .option-accent { background: linear-gradient(180deg, var(--gold-2), var(--gold-3)); }
-.option-card.purchase .option-accent { background: linear-gradient(180deg, #5A8FC8, #2A5090); }
-.option-card.manager-card .option-accent { background: linear-gradient(180deg, #2a2a2a, #0D1B2A); }
-.option-inner { display: flex; align-items: center; gap: 16px; padding: 20px 18px; flex: 1; }
-.option-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.option-icon.supply { background: linear-gradient(135deg, #0D1B2A, #1E3148); color: var(--gold-2); }
-.option-icon.purchase { background: linear-gradient(135deg, #1A3A70, #3A6BA8); color: #9AC0E8; }
-.option-icon.manager { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); color: #aaa; }
-.option-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-.option-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-.option-arrow { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.option-card.supply .option-arrow { background: rgba(212,169,106,0.1); color: var(--gold-2); }
-.option-card.purchase .option-arrow { background: rgba(58,107,168,0.1); color: var(--purchase); }
-.option-card.manager-card .option-arrow { background: rgba(13,27,42,0.08); color: var(--navy); }
+.hero-rule { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); margin-bottom: 24px; }
+.hero-tagline { font-size: 16px; color: rgba(232,201,154,0.5); max-width: 320px; line-height: 1.6; }
 
-/* CARD */
-.card { background: white; border-radius: 16px; box-shadow: 0 1px 4px rgba(13,27,42,0.06), 0 8px 32px rgba(13,27,42,0.09); overflow: hidden; }
-.card-header { background: linear-gradient(135deg, var(--navy), var(--navy-3)); padding: 16px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(232,201,154,0.08); }
-.card-header.purchase-hdr { background: linear-gradient(135deg, #122850, #2A4F82); }
-.card-header.manager-hdr { background: linear-gradient(135deg, #111, #1a1a1a); border-bottom-color: rgba(255,255,255,0.05); }
-.card-hdr-icon { width: 34px; height: 34px; background: rgba(232,201,154,0.12); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--gold-2); border: 1px solid rgba(232,201,154,0.1); flex-shrink: 0; }
-.card-header.purchase-hdr .card-hdr-icon { background: rgba(168,200,240,0.12); color: #9AC0E8; border-color: rgba(168,200,240,0.1); }
-.card-header.manager-hdr .card-hdr-icon { background: rgba(255,255,255,0.06); color: #aaa; border-color: rgba(255,255,255,0.08); }
-.card-hdr-title { font-size: 14px; font-weight: 700; color: var(--gold); }
-.card-header.purchase-hdr .card-hdr-title { color: #A8C8F0; }
-.card-header.manager-hdr .card-hdr-title { color: #ccc; }
-.card-hdr-sub { font-size: 11px; color: rgba(232,201,154,0.4); margin-top: 2px; }
-.card-header.manager-hdr .card-hdr-sub { color: rgba(255,255,255,0.25); }
-.card-body { padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 15px; }
+.cards { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; }
 
-/* FORM ELEMENTS */
-.back-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 4px 0; margin-bottom: 10px; transition: color 0.15s; }
-.back-btn:hover { color: var(--navy); }
-.section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(13,27,42,0.35); display: flex; align-items: center; gap: 8px; }
+.portal-card {
+  border-radius: 18px; padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 20px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  cursor: default;
+}
+.portal-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,201,154,0.25), transparent);
+}
+.portal-card.sub {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(232,201,154,0.14);
+}
+.portal-card.sub:hover { border-color: rgba(232,201,154,0.28); background: rgba(255,255,255,0.045); transform: translateY(-1px); }
+.portal-card.manager {
+  border: 1px solid rgba(232,201,154,0.22);
+  background: linear-gradient(135deg, rgba(232,201,154,0.07) 0%, rgba(13,27,42,0.4) 100%);
+  box-shadow: inset 0 1px 0 rgba(232,201,154,0.1), 0 2px 20px rgba(0,0,0,0.3);
+}
+.portal-card.manager:hover { border-color: rgba(232,201,154,0.32); transform: translateY(-1px); }
+
+.card-top { display: flex; align-items: flex-start; gap: 14px; }
+.card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(232,201,154,0.12); color: var(--gold); }
+.card-text { flex: 1; }
+.card-title { font-size: 17px; font-weight: 600; color: white; line-height: 1.2; margin-bottom: 5px; }
+.card-desc { font-size: 13px; color: rgba(232,201,154,0.4); line-height: 1.55; }
+
+.card-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 20px; align-self: flex-start;
+  background: rgba(232,201,154,0.1); color: rgba(232,201,154,0.6);
+  border: 1px solid rgba(232,201,154,0.15);
+}
+.live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-2); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+
+.btn {
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  padding: 13px 20px; border-radius: 11px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.15s; letter-spacing: 0.01em; width: 100%;
+}
+.btn-sub {
+  background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold-3) 100%);
+  color: var(--navy); box-shadow: 0 4px 16px rgba(212,169,106,0.25);
+}
+.btn-sub:hover { box-shadow: 0 6px 22px rgba(212,169,106,0.38); transform: translateY(-1px); }
+.btn-manager {
+  background: rgba(232,201,154,0.1); color: rgba(232,201,154,0.7);
+  border: 1px solid rgba(232,201,154,0.2); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.btn-manager:hover { background: rgba(232,201,154,0.15); color: rgba(232,201,154,0.9); border-color: rgba(232,201,154,0.3); }
+
+/* password modal */
+.overlay {
+  position: fixed; inset: 0; background: rgba(10,18,28,0.85);
+  backdrop-filter: blur(6px); z-index: 100; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--navy-2); border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 36px 28px 28px; width: 100%; max-width: 340px;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.modal::before {
+  content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,201,154,0.3), transparent);
+}
+.modal-icon { width: 52px; height: 52px; background: rgba(232,201,154,0.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--gold-2); }
+.modal-title { font-size: 18px; font-weight: 700; color: white; text-align: center; }
+.modal-sub { font-size: 13px; color: rgba(232,201,154,0.4); text-align: center; margin-top: -12px; line-height: 1.5; }
+.pw-wrap { width: 100%; position: relative; }
+.pw-input {
+  font-family: inherit; font-size: 20px; letter-spacing: 0.25em; color: white;
+  background: rgba(255,255,255,0.05); border: 1.5px solid rgba(232,201,154,0.15);
+  border-radius: 11px; padding: 14px 48px 14px 18px; width: 100%; text-align: center;
+  -webkit-appearance: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pw-input:focus { outline: none; border-color: rgba(232,201,154,0.4); box-shadow: 0 0 0 3px rgba(232,201,154,0.08); }
+.pw-input.shake { animation: shake 0.4s ease; border-color: var(--error-c); }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+.pw-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(232,201,154,0.35); cursor: pointer; padding: 4px; display: flex; align-items: center; }
+.pw-toggle:hover { color: rgba(232,201,154,0.6); }
+.pw-error { font-size: 12px; color: #E07070; text-align: center; min-height: 16px; margin-top: -12px; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.btn-enter { background: linear-gradient(135deg, var(--gold-2), var(--gold-3)); color: var(--navy); box-shadow: 0 4px 14px rgba(212,169,106,0.2); }
+.btn-cancel { background: transparent; color: rgba(232,201,154,0.35); border: 1px solid rgba(232,201,154,0.1); font-size: 13px; padding: 10px; }
+.btn-cancel:hover { color: rgba(232,201,154,0.55); border-color: rgba(232,201,154,0.18); }
+
+/* ── SUB FORM PAGE ── */
+#subform {
+  background: #ECEAE5;
+  color: var(--navy);
+}
+#subform .page-inner { max-width: 480px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
+
+.form-topbar {
+  background: var(--navy); padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(232,201,154,0.08);
+}
+.back-link {
+  background: none; border: none; color: rgba(232,201,154,0.5); cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600; padding: 4px 0;
+  display: flex; align-items: center; gap: 5px; transition: color 0.15s;
+}
+.back-link:hover { color: var(--gold); }
+.topbar-title { font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; }
+.topbar-sub { font-size: 11px; color: rgba(232,201,154,0.35); margin-top: 1px; }
+
+.form-card {
+  background: white; border-radius: 16px; margin-top: 18px;
+  box-shadow: 0 1px 4px rgba(13,27,42,0.06), 0 8px 32px rgba(13,27,42,0.09);
+  overflow: hidden;
+}
+.form-card-hdr {
+  background: linear-gradient(135deg, var(--navy), var(--navy-3));
+  padding: 18px 20px; border-bottom: 1px solid rgba(232,201,154,0.08);
+}
+.form-card-hdr.purchase-hdr { background: linear-gradient(135deg, #122850, #2A4F82); }
+.form-card-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+.form-card-hdr.purchase-hdr .form-card-title { color: #A8C8F0; }
+.form-card-sub { font-size: 11px; color: rgba(232,201,154,0.35); margin-top: 3px; }
+
+.form-body { padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 15px; }
+
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(13,27,42,0.35); display: flex; align-items: center; gap: 8px;
+}
 .section-label::before { content: ''; display: inline-block; width: 3px; height: 11px; background: var(--gold-2); border-radius: 2px; opacity: 0.5; }
+
 .field { display: flex; flex-direction: column; gap: 6px; }
 label { font-size: 11px; font-weight: 700; color: rgba(13,27,42,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
-label .opt { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; font-size: 10px; }
-input, textarea, select { font-family: inherit; font-size: 15px; color: var(--text); background: #F7F7F5; border: 1.5px solid #E4E8EE; border-radius: 10px; padding: 11px 14px; width: 100%; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; -webkit-appearance: none; appearance: none; }
+label .opt { font-weight: 500; color: #6B7E94; text-transform: none; letter-spacing: 0; font-size: 10px; }
+input, textarea {
+  font-family: inherit; font-size: 15px; color: var(--navy); background: #F7F7F5;
+  border: 1.5px solid #E4E8EE; border-radius: 10px; padding: 11px 14px; width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; -webkit-appearance: none; appearance: none;
+}
 input::placeholder, textarea::placeholder { color: rgba(107,126,148,0.6); }
-input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); background: white; }
+input:focus, textarea:focus { outline: none; border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); background: white; }
 textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+.divider { height: 1px; background: linear-gradient(90deg, transparent, #D8DFE8 20%, #D8DFE8 80%, transparent); }
 
 .qty-stepper { display: flex; border: 1.5px solid #E4E8EE; border-radius: 10px; overflow: hidden; background: #F7F7F5; transition: border-color 0.15s, box-shadow 0.15s; }
 .qty-stepper:focus-within { border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); }
-.qty-btn { background: none; border: none; cursor: pointer; font-size: 18px; font-weight: 300; color: var(--muted); padding: 0 14px; transition: background 0.12s; flex-shrink: 0; border-right: 1.5px solid #E4E8EE; }
+.qty-btn { background: none; border: none; cursor: pointer; font-size: 18px; font-weight: 300; color: #6B7E94; padding: 0 14px; transition: background 0.12s; flex-shrink: 0; border-right: 1.5px solid #E4E8EE; }
 .qty-btn:last-child { border-right: none; border-left: 1.5px solid #E4E8EE; }
 .qty-btn:hover { background: #EEF0F4; color: var(--navy); }
 .qty-stepper input { border: none; border-radius: 0; background: none; text-align: center; font-size: 15px; font-weight: 600; padding: 11px 8px; flex: 1; box-shadow: none; -moz-appearance: textfield; }
@@ -123,7 +256,12 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .qty-stepper input::-webkit-inner-spin-button, .qty-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
 .chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
-.chip { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: #F7F7F5; font-family: inherit; font-size: 12.5px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.12s; }
+.chip {
+  display: flex; align-items: center; gap: 6px; padding: 7px 13px;
+  border-radius: 20px; border: 1.5px solid #D8DFE8; background: #F7F7F5;
+  font-family: inherit; font-size: 12.5px; font-weight: 500; color: #6B7E94;
+  cursor: pointer; transition: all 0.12s;
+}
 .chip:hover { border-color: rgba(212,169,106,0.5); color: var(--navy); background: white; }
 .chip.selected { border-color: var(--gold-2); background: rgba(212,169,106,0.08); color: var(--navy); font-weight: 600; }
 .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -131,56 +269,86 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .chip[data-u="soon"] .chip-dot { background: #D4A030; }
 .chip[data-u="urgent"] .chip-dot { background: #C04040; }
 
-.submit-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #0D1B2A, #1E3148); color: var(--gold); font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid rgba(232,201,154,0.14); border-radius: 10px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; }
+.submit-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, #0D1B2A, #1E3148);
+  color: var(--gold); font-family: inherit; font-size: 13.5px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid rgba(232,201,154,0.14); border-radius: 10px; cursor: pointer;
+  transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px;
+}
 .submit-btn:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(13,27,42,0.3); transform: translateY(-1px); }
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.submit-btn.pur { background: linear-gradient(135deg, #122850, #2A4F82); color: #A8C8F0; border-color: rgba(168,200,240,0.14); }
-.new-req-btn { background: white; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 24px; cursor: pointer; transition: border-color 0.15s, color 0.15s; width: 100%; }
-.new-req-btn:hover { border-color: var(--gold-2); color: var(--navy); }
+.submit-btn.pur-btn { background: linear-gradient(135deg, #122850, #2A4F82); color: #A8C8F0; border-color: rgba(168,200,240,0.14); }
 
-.error-banner { display: none; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 10px 14px; font-size: 13px; color: var(--error); font-weight: 500; }
+.error-banner { display: none; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 10px 14px; font-size: 13px; color: var(--error-c); font-weight: 500; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(232,201,154,0.25); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; }
 
-/* SUCCESS */
+/* success */
 .success-screen { display: none; flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 28px; gap: 10px; }
-.success-icon { width: 58px; height: 58px; border-radius: 50%; background: var(--success-bg); display: flex; align-items: center; justify-content: center; border: 2px solid rgba(45,122,95,0.15); }
-.success-icon.pur { background: var(--purchase-bg); border-color: rgba(58,107,168,0.15); }
+.success-icon { width: 58px; height: 58px; border-radius: 50%; background: #EBF7F2; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(45,122,95,0.15); }
+.success-icon.pur { background: #EBF1FA; border-color: rgba(58,107,168,0.15); }
 .success-title { font-size: 20px; font-weight: 800; color: var(--navy); }
-.success-sub { font-size: 13px; color: var(--muted); max-width: 280px; line-height: 1.55; }
-.receipt { width: 100%; background: #F9F8F6; border: 1px solid var(--border); border-radius: 11px; overflow: hidden; margin: 8px 0; }
-.receipt-hdr { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F0EDE7; border-bottom: 1px solid var(--border); }
+.success-sub { font-size: 13px; color: #6B7E94; max-width: 280px; line-height: 1.55; }
+.receipt { width: 100%; background: #F9F8F6; border: 1px solid #D8DFE8; border-radius: 11px; overflow: hidden; margin: 8px 0; }
+.receipt-hdr { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F0EDE7; border-bottom: 1px solid #D8DFE8; }
 .receipt-lbl { font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: 0.06em; text-transform: uppercase; }
-.receipt-time { font-size: 11px; color: var(--muted); }
-.receipt-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; gap: 12px; border-bottom: 1px solid var(--border); }
+.receipt-time { font-size: 11px; color: #6B7E94; }
+.receipt-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; gap: 12px; border-bottom: 1px solid #D8DFE8; }
 .receipt-row:last-child { border-bottom: none; }
-.rk { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.rk { font-size: 11.5px; color: #6B7E94; font-weight: 500; }
 .rv { font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: right; }
+.new-req-btn { background: white; color: #6B7E94; font-family: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid #D8DFE8; border-radius: 10px; padding: 11px 24px; cursor: pointer; transition: border-color 0.15s, color 0.15s; width: 100%; }
+.new-req-btn:hover { border-color: var(--gold-2); color: var(--navy); }
 
-/* MANAGER - LOGIN */
-.login-box { padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; }
-.login-box input[type=password] { letter-spacing: 0.15em; font-size: 18px; }
+/* ── PURCHASE FORM page ── */
+#purchaseform {
+  background: #ECEAE5;
+  color: var(--navy);
+}
+#purchaseform .page-inner { max-width: 480px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
 
-/* MANAGER - DASHBOARD */
-.mgr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.mgr-title { font-size: 15px; font-weight: 700; color: var(--navy); }
-.logout-btn { background: none; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--muted); padding: 5px 10px; cursor: pointer; }
-.logout-btn:hover { color: var(--navy); border-color: var(--navy); }
+/* ── DASHBOARD PAGE ── */
+#dashboard {
+  background: #ECEAE5;
+  color: var(--navy);
+}
+#dashboard .page-inner { max-width: 540px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
 
-.tab-row { display: flex; gap: 6px; margin-bottom: 14px; }
-.tab-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); background: white; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.dash-topbar {
+  background: var(--navy); padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(232,201,154,0.08);
+}
+.dash-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+.dash-actions { display: flex; gap: 8px; }
+.icon-btn {
+  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.12);
+  border-radius: 8px; color: rgba(232,201,154,0.5); cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 600; padding: 6px 10px;
+  display: flex; align-items: center; gap: 5px; transition: all 0.15s;
+}
+.icon-btn:hover { background: rgba(232,201,154,0.14); color: var(--gold); border-color: rgba(232,201,154,0.25); }
+
+.tab-row { display: flex; gap: 6px; margin: 16px 0 12px; }
+.tab-btn {
+  flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid #D8DFE8;
+  background: white; font-family: inherit; font-size: 12px; font-weight: 600; color: #6B7E94;
+  cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
 .tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
-.tab-count { background: rgba(232,201,154,0.15); color: var(--gold); font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
-.tab-btn:not(.active) .tab-count { background: rgba(13,27,42,0.08); color: var(--muted); }
+.tab-count { background: rgba(13,27,42,0.08); color: #6B7E94; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
+.tab-btn.active .tab-count { background: rgba(232,201,154,0.15); color: var(--gold); }
 
 .requests-list { display: flex; flex-direction: column; gap: 10px; }
-.req-card { background: white; border-radius: 12px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 1px 4px rgba(13,27,42,0.05); }
+.req-card { background: white; border-radius: 12px; border: 1.5px solid #D8DFE8; overflow: hidden; box-shadow: 0 1px 4px rgba(13,27,42,0.05); }
 .req-card-top { padding: 14px 16px 10px; }
 .req-card-row1 { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .req-name { font-size: 14px; font-weight: 700; color: var(--navy); }
-.req-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-.req-items { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+.req-time { font-size: 11px; color: #6B7E94; white-space: nowrap; }
+.req-items { font-size: 13px; color: var(--navy); margin-bottom: 6px; }
 .req-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
 .badge.unit { background: rgba(13,27,42,0.07); color: var(--navy); }
@@ -191,120 +359,132 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .badge.status-done { background: rgba(45,122,95,0.12); color: #2D7A5F; }
 .badge.type-supply { background: rgba(212,169,106,0.12); color: #8A6010; }
 .badge.type-purchase { background: rgba(58,107,168,0.12); color: #2A5090; }
-.req-card-actions { border-top: 1px solid var(--border); padding: 10px 16px; display: flex; gap: 8px; }
-.action-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid var(--border); background: white; font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s; }
-.action-btn.complete-btn { border-color: rgba(45,122,95,0.3); color: var(--success); }
-.action-btn.complete-btn:hover { background: var(--success-bg); border-color: var(--success); }
-.action-btn.delete-btn:hover { background: #FEF2F2; border-color: #FECACA; color: var(--error); }
+.req-extra { font-size: 12px; color: #6B7E94; margin-top: 6px; }
+.req-card-actions { border-top: 1px solid #E8ECF0; padding: 10px 16px; display: flex; gap: 8px; }
+.action-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid #D8DFE8; background: white; font-family: inherit; font-size: 11.5px; font-weight: 600; color: #6B7E94; cursor: pointer; transition: all 0.15s; }
+.action-btn.complete-btn { border-color: rgba(45,122,95,0.3); color: #2D7A5F; }
+.action-btn.complete-btn:hover { background: #EBF7F2; border-color: #2D7A5F; }
+.action-btn.delete-btn:hover { background: #FEF2F2; border-color: #FECACA; color: var(--error-c); }
+.empty-state { text-align: center; padding: 48px 24px; color: #6B7E94; font-size: 13px; }
+.empty-icon { font-size: 32px; margin-bottom: 10px; }
+.loading-state { text-align: center; padding: 32px; color: #6B7E94; font-size: 13px; }
 
-.empty-state { text-align: center; padding: 48px 24px; color: var(--muted); font-size: 13px; }
-.empty-state-icon { font-size: 32px; margin-bottom: 10px; }
+/* footer */
+footer { margin-top: 48px; font-size: 11.5px; color: rgba(232,201,154,0.2); text-align: center; letter-spacing: 0.06em; line-height: 1.8; padding-bottom: 16px; }
+#subform footer, #purchaseform footer, #dashboard footer { color: rgba(13,27,42,0.2); }
 
-.loading-state { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
-
-.refresh-btn { background: none; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--muted); padding: 5px 10px; cursor: pointer; }
-.refresh-btn:hover { color: var(--navy); border-color: var(--navy); }
-
-footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; margin-top: 32px; padding-bottom: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
-
-@media (max-width: 599px) { input, select, textarea { font-size: 16px !important; } }
+@media (max-width: 599px) {
+  #home { padding: 36px 16px 48px; }
+  .hero { margin-bottom: 40px; }
+  .cards { gap: 12px; }
+  .portal-card { padding: 18px 16px; }
+  .btn { min-height: 52px; }
+  input, textarea { font-size: 16px !important; }
+  .tab-row { gap: 4px; }
+  .tab-btn { font-size: 11px; padding: 8px 4px; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wordmark">Rice Pegher</div>
-  <div class="wordmark-sub">Construction LLC</div>
-  <div class="header-pill">
-    <div class="pill-dot"></div>
-    <span class="pill-text" id="headerPillText">Portal — Live</span>
-  </div>
-</header>
+<div class="topbar"></div>
 
-<main>
-  <!-- LANDING -->
-  <div class="screen active" id="landingScreen">
-    <div class="eyebrow" style="margin-top:4px">
-      <div class="eyebrow-line"></div>
-      <div class="eyebrow-text">What do you need?</div>
-      <div class="eyebrow-line"></div>
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="home">
+  <div class="hero">
+    <div class="logo-mark">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(232,201,154,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
     </div>
-
-    <button class="option-card supply" onclick="go('supply')">
-      <div class="option-accent"></div>
-      <div class="option-inner">
-        <div class="option-icon supply">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <div>
-          <div class="option-title">Supply Request</div>
-          <div class="option-desc">Need materials or tools sent from storage</div>
-        </div>
-        <div class="option-arrow">›</div>
-      </div>
-    </button>
-
-    <button class="option-card purchase" onclick="go('purchase')">
-      <div class="option-accent"></div>
-      <div class="option-inner">
-        <div class="option-icon purchase">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        </div>
-        <div>
-          <div class="option-title">Purchase Request</div>
-          <div class="option-desc">Need manager to approve and order something new</div>
-        </div>
-        <div class="option-arrow">›</div>
-      </div>
-    </button>
-
-    <div class="eyebrow" style="margin-top:14px">
-      <div class="eyebrow-line"></div>
-      <div class="eyebrow-text">Management</div>
-      <div class="eyebrow-line"></div>
-    </div>
-
-    <button class="option-card manager-card" onclick="go('login')">
-      <div class="option-accent"></div>
-      <div class="option-inner">
-        <div class="option-icon manager">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        </div>
-        <div>
-          <div class="option-title">Manager Dashboard</div>
-          <div class="option-desc">View and manage all incoming requests</div>
-        </div>
-        <div class="option-arrow">›</div>
-      </div>
-    </button>
+    <div class="wordmark">Rice Pegher</div>
+    <div class="wordmark-sub">Construction LLC</div>
+    <div class="hero-rule"></div>
+    <div class="hero-tagline">Internal supply &amp; purchase request system.</div>
   </div>
 
-  <!-- SUPPLY FORM -->
-  <div class="screen" id="supplyScreen">
-    <button class="back-btn" onclick="go('landing')">‹ Back</button>
-    <div class="card">
-      <div class="card-header">
-        <div class="card-hdr-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+  <div class="cards">
+    <div class="portal-card sub">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
         </div>
-        <div>
-          <div class="card-hdr-title">Supply Request</div>
-          <div class="card-hdr-sub">Your manager will be notified immediately</div>
+        <div class="card-text">
+          <div class="card-title">Subcontractor / Crew</div>
+          <div class="card-desc">Need supplies? Submit a request and your manager gets notified right away.</div>
         </div>
       </div>
-      <div class="card-body" id="supplyBody">
+      <div class="card-badge"><div class="live-dot"></div> Open to all crew</div>
+      <button class="btn btn-sub" onclick="goTo('subform')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Request Supplies
+      </button>
+    </div>
+
+    <div class="portal-card manager">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <div class="card-title">Manager / Lead Contractor</div>
+          <div class="card-desc">Review all crew requests, mark orders complete, manage the queue.</div>
+        </div>
+      </div>
+      <div class="card-badge">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Password protected
+      </div>
+      <button class="btn btn-manager" onclick="openModal()" id="managerBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Manager Access
+      </button>
+    </div>
+  </div>
+
+  <footer>Rice Pegher Construction LLC<br>Supply &amp; Purchase Management<br>
+    <span style="color:rgba(232,201,154,0.12);font-size:10px">v2.0 · Dec 2026</span>
+  </footer>
+</div>
+
+<!-- ═══════════════ SUPPLY FORM PAGE ═══════════════ -->
+<div class="page" id="subform">
+  <div class="form-topbar">
+    <button class="back-link" onclick="goTo('home')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Home
+    </button>
+    <div style="flex:1;text-align:center">
+      <div class="topbar-title">Supply Request</div>
+      <div class="topbar-sub">Rice Pegher Construction</div>
+    </div>
+    <div style="width:60px"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="form-card">
+      <div class="form-card-hdr">
+        <div class="form-card-title">Supply Request</div>
+        <div class="form-card-sub">Your manager will be notified immediately</div>
+      </div>
+      <div class="form-body" id="supplyBody">
         <div class="error-banner" id="supplyErr"></div>
         <div class="section-label">About You</div>
-        <div class="field"><label for="sName">Name <span class="req" style="color:var(--gold-3)">*</span></label><input type="text" id="sName" placeholder="First and last name" autocomplete="name"></div>
+        <div class="field"><label for="sName">Your Name <span style="color:var(--gold-3)">*</span></label><input type="text" id="sName" placeholder="First and last name" autocomplete="name"></div>
         <div class="field"><label for="sPhone">Phone <span class="opt">(optional)</span></label><input type="tel" id="sPhone" placeholder="In case we need to reach you"></div>
         <div class="divider"></div>
         <div class="section-label">What You Need</div>
-        <div class="field"><label for="sItems">Item(s) <span class="req" style="color:var(--gold-3)">*</span></label><textarea id="sItems" placeholder="e.g. 4-inch screws, DeWalt drill, 5/8 drywall"></textarea></div>
+        <div class="field"><label for="sItems">Item(s) <span style="color:var(--gold-3)">*</span></label><textarea id="sItems" placeholder="e.g. 4-inch screws, DeWalt drill, 5/8 drywall"></textarea></div>
         <div class="two-col">
-          <div class="field"><label for="sQty">Quantity <span class="req" style="color:var(--gold-3)">*</span></label>
+          <div class="field"><label for="sQty">Quantity <span style="color:var(--gold-3)">*</span></label>
             <div class="qty-stepper"><button type="button" class="qty-btn" onclick="adj('sQty',-1)">−</button><input type="number" id="sQty" value="1" min="1"><button type="button" class="qty-btn" onclick="adj('sQty',1)">+</button></div>
           </div>
-          <div class="field"><label for="sUnit">Unit / Location <span class="req" style="color:var(--gold-3)">*</span></label><input type="text" id="sUnit" placeholder="e.g. Unit 204B"></div>
+          <div class="field"><label for="sUnit">Unit / Location <span style="color:var(--gold-3)">*</span></label><input type="text" id="sUnit" placeholder="e.g. Unit 204B"></div>
         </div>
         <div class="divider"></div>
         <div class="section-label">How Soon?</div>
@@ -331,27 +511,37 @@ footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; marg
           <div class="receipt-row"><span class="rk">Urgency</span><span class="rv" id="sRecUrg"></span></div>
         </div>
         <button class="new-req-btn" onclick="resetSupply()">Submit another</button>
+        <button class="new-req-btn" onclick="goTo('home')" style="margin-top:4px">Back to home</button>
       </div>
     </div>
+    <footer>Rice Pegher Construction LLC</footer>
+  </div>
+</div>
+
+<!-- ═══════════════ PURCHASE FORM PAGE ═══════════════ -->
+<div class="page" id="purchaseform">
+  <div class="form-topbar" style="background:linear-gradient(135deg,#122850,#2A4F82)">
+    <button class="back-link" onclick="goTo('home')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Home
+    </button>
+    <div style="flex:1;text-align:center">
+      <div class="topbar-title" style="color:#A8C8F0">Purchase Request</div>
+      <div class="topbar-sub">Rice Pegher Construction</div>
+    </div>
+    <div style="width:60px"></div>
   </div>
 
-  <!-- PURCHASE FORM -->
-  <div class="screen" id="purchaseScreen">
-    <button class="back-btn" onclick="go('landing')">‹ Back</button>
-    <div class="card">
-      <div class="card-header purchase-hdr">
-        <div class="card-hdr-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        </div>
-        <div>
-          <div class="card-hdr-title">Purchase Request</div>
-          <div class="card-hdr-sub">Manager will review and approve</div>
-        </div>
+  <div class="page-inner">
+    <div class="form-card">
+      <div class="form-card-hdr purchase-hdr">
+        <div class="form-card-title">Purchase Request</div>
+        <div class="form-card-sub">Manager will review and approve</div>
       </div>
-      <div class="card-body" id="purchaseBody">
+      <div class="form-body" id="purchaseBody">
         <div class="error-banner" id="purchaseErr"></div>
         <div class="section-label">About You</div>
-        <div class="field"><label for="pName">Name <span style="color:var(--gold-3)">*</span></label><input type="text" id="pName" placeholder="First and last name" autocomplete="name"></div>
+        <div class="field"><label for="pName">Your Name <span style="color:var(--gold-3)">*</span></label><input type="text" id="pName" placeholder="First and last name" autocomplete="name"></div>
         <div class="field"><label for="pPhone">Phone <span class="opt">(optional)</span></label><input type="tel" id="pPhone" placeholder="In case we need to reach you"></div>
         <div class="divider"></div>
         <div class="section-label">What Needs to Be Purchased</div>
@@ -371,14 +561,14 @@ footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; marg
           <button class="chip" data-u="urgent" onclick="selU('p',this)"><div class="chip-dot"></div>Blocking work</button>
         </div>
         <div class="field"><label for="pReason">Why It's Needed <span class="opt">(optional)</span></label><textarea id="pReason" placeholder="Briefly explain" style="min-height:70px"></textarea></div>
-        <button class="submit-btn pur" id="pSubmit" onclick="submitPurchase()">
+        <button class="submit-btn pur-btn" id="pSubmit" onclick="submitPurchase()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           Submit Purchase Request
         </button>
       </div>
       <div class="success-screen" id="purchaseSuccess">
         <div class="success-icon pur"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A6BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <div class="success-title">Purchase Request Sent!</div>
+        <div class="success-title">Request Submitted!</div>
         <div class="success-sub">Your manager will review and approve the order.</div>
         <div class="receipt">
           <div class="receipt-hdr"><span class="receipt-lbl">Purchase Request</span><span class="receipt-time" id="pRecTime"></span></div>
@@ -388,43 +578,27 @@ footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; marg
           <div class="receipt-row"><span class="rk">Priority</span><span class="rv" id="pRecUrg"></span></div>
         </div>
         <button class="new-req-btn" onclick="resetPurchase()">Submit another</button>
+        <button class="new-req-btn" onclick="goTo('home')" style="margin-top:4px">Back to home</button>
       </div>
+    </div>
+    <footer>Rice Pegher Construction LLC</footer>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD PAGE ═══════════════ -->
+<div class="page" id="dashboard">
+  <div class="dash-topbar">
+    <button class="back-link" onclick="goTo('home')" style="color:rgba(232,201,154,0.5)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Home
+    </button>
+    <div class="dash-title">All Requests</div>
+    <div class="dash-actions">
+      <button class="icon-btn" onclick="loadRequests()">↻ Refresh</button>
     </div>
   </div>
 
-  <!-- MANAGER LOGIN -->
-  <div class="screen" id="loginScreen">
-    <button class="back-btn" onclick="go('landing')">‹ Back</button>
-    <div class="card">
-      <div class="card-header manager-hdr">
-        <div class="card-hdr-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <div class="card-hdr-title">Manager Access</div>
-          <div class="card-hdr-sub">Enter your password to continue</div>
-        </div>
-      </div>
-      <div class="login-box">
-        <div class="error-banner" id="loginErr"></div>
-        <div class="field"><label for="mgrPass">Password</label><input type="password" id="mgrPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
-        <button class="submit-btn" onclick="doLogin()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          Sign In
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MANAGER DASHBOARD -->
-  <div class="screen" id="dashScreen">
-    <div class="mgr-top">
-      <div class="mgr-title">All Requests</div>
-      <div style="display:flex;gap:8px">
-        <button class="refresh-btn" onclick="loadRequests()">↻ Refresh</button>
-        <button class="logout-btn" onclick="logout()">Sign Out</button>
-      </div>
-    </div>
+  <div class="page-inner">
     <div class="tab-row">
       <button class="tab-btn active" id="tabAll" onclick="setTab('all')">All <span class="tab-count" id="countAll">0</span></button>
       <button class="tab-btn" id="tabSupply" onclick="setTab('supply')">Supply <span class="tab-count" id="countSupply">0</span></button>
@@ -434,287 +608,323 @@ footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; marg
     <div class="requests-list" id="requestsList">
       <div class="loading-state">Loading requests…</div>
     </div>
+    <footer>Rice Pegher Construction LLC</footer>
   </div>
-</main>
+</div>
 
-<footer>Rice Pegher Construction LLC · Portal</footer>
+<!-- Password Modal -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="modal-title">Manager Access</div>
+    <div class="modal-sub">Enter your access code to continue.</div>
+    <div class="pw-wrap">
+      <input class="pw-input" id="pwInput" type="password" inputmode="numeric"
+        placeholder="· · · · ·" maxlength="20" autocomplete="current-password"
+        onkeydown="handleKey(event)" oninput="clearPwError()">
+      <button class="pw-toggle" onclick="togglePw()" tabindex="-1">
+        <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <div class="pw-error" id="pwError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-enter" onclick="checkPassword()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Enter
+      </button>
+      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bridge: expose nav functions before module loads -->
+<script>
+function goTo(p){window._goTo?window._goTo(p):(window._goToQueue=window._goToQueue||[]).push(p)}
+function openModal(){window._openModal?window._openModal():window._pendingModal=true}
+function closeModal(){window._closeModal&&window._closeModal()}
+function checkPassword(){window._checkPassword&&window._checkPassword()}
+function handleOverlayClick(e){window._handleOverlayClick&&window._handleOverlayClick(e)}
+function handleKey(e){window._handleKey&&window._handleKey(e)}
+function clearPwError(){window._clearPwError&&window._clearPwError()}
+function togglePw(){window._togglePw&&window._togglePw()}
+function adj(id,d){window._adj?window._adj(id,d):null}
+function selU(f,el){window._selU&&window._selU(f,el)}
+function submitSupply(){window._submitSupply&&window._submitSupply()}
+function submitPurchase(){window._submitPurchase&&window._submitPurchase()}
+function resetSupply(){window._resetSupply&&window._resetSupply()}
+function resetPurchase(){window._resetPurchase&&window._resetPurchase()}
+function loadRequests(){window._loadRequests&&window._loadRequests()}
+function setTab(t){window._setTab&&window._setTab(t)}
+function markDone(id){window._markDone&&window._markDone(id)}
+function markPending(id){window._markPending&&window._markPending(id)}
+function deleteReq(id){window._deleteReq&&window._deleteReq(id)}
+</script>
 
 <!-- Firebase -->
 <script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDQq7l8t8DrkO2v2qPY6jFriW-9-e8EVJo",
-    authDomain: "rice-pegher.firebaseapp.com",
-    projectId: "rice-pegher",
-    storageBucket: "rice-pegher.firebasestorage.app",
-    messagingSenderId: "899259978658",
-    appId: "1:899259978658:web:ad9904fc108baec158d8fb",
-    measurementId: "G-Y7VESTERFT"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyDQq7l8t8DrkO2v2qPY6jFriW-9-e8EVJo",
+  authDomain: "rice-pegher.firebaseapp.com",
+  projectId: "rice-pegher",
+  storageBucket: "rice-pegher.firebasestorage.app",
+  messagingSenderId: "899259978658",
+  appId: "1:899259978658:web:ad9904fc108baec158d8fb",
+  measurementId: "G-Y7VESTERFT"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-  const MANAGER_PASS = 'RP2016';
-  let currentTab = 'all';
-  let allRequests = [];
-  let sUrgency = 'normal';
-  let pUrgency = 'normal';
+const PASS = 'RP2016';
+let currentTab = 'all';
+let allRequests = [];
+let sUrgency = 'normal';
+let pUrgency = 'normal';
 
-  const urgencyLabel = { normal: 'No rush', soon: 'Need it soon', urgent: 'Urgent' };
-  const pUrgencyLabel = { normal: 'Can wait', soon: 'Need it soon', urgent: 'Blocking work' };
+const urgLabel = { normal:'No rush', soon:'Need it soon', urgent:'Urgent' };
+const pUrgLabel = { normal:'Can wait', soon:'Need it soon', urgent:'Blocking work' };
 
-  // Screen navigation
-  window.go = function(screen) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(screen + 'Screen').classList.add('active');
-    if (screen === 'dash') loadRequests();
-  };
+// ── PAGE NAV ──
+function _goToImpl(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0, 0);
+  if (pageId === 'dashboard') _loadRequestsImpl();
+}
+window._goTo = _goToImpl;
+window.goTo = _goToImpl;
+// flush any queued goTo calls from before module loaded
+(window._goToQueue||[]).forEach(p => _goToImpl(p));
+delete window._goToQueue;
 
-  // Urgency chips
-  window.selU = function(form, el) {
-    const grp = form === 's' ? 'sUrgencyGrp' : 'pUrgencyGrp';
-    document.querySelectorAll('#' + grp + ' .chip').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    if (form === 's') sUrgency = el.dataset.u;
-    else pUrgency = el.dataset.u;
-  };
-
-  // Qty stepper
-  window.adj = function(id, d) {
-    const el = document.getElementById(id);
-    el.value = Math.max(1, (parseInt(el.value) || 1) + d);
-  };
-
-  // Error helpers
-  function showErr(id, msg) { const b = document.getElementById(id); b.textContent = msg; b.style.display = 'block'; }
-  function clearErr(id) { document.getElementById(id).style.display = 'none'; }
-
-  // SUBMIT SUPPLY
-  window.submitSupply = async function() {
-    clearErr('supplyErr');
-    const name = document.getElementById('sName').value.trim();
-    const phone = document.getElementById('sPhone').value.trim();
-    const items = document.getElementById('sItems').value.trim();
-    const qty = parseInt(document.getElementById('sQty').value) || 1;
-    const unit = document.getElementById('sUnit').value.trim();
-    const notes = document.getElementById('sNotes').value.trim();
-    if (!name) return showErr('supplyErr', 'Enter your name.');
-    if (!items) return showErr('supplyErr', 'Describe what you need.');
-    if (!unit) return showErr('supplyErr', 'Enter your unit or location.');
-
-    const btn = document.getElementById('sSubmit');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Sending…';
-
-    const now = new Date();
-    const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-
-    try {
-      await addDoc(collection(db, 'requests'), {
-        type: 'supply', name, phone, items, qty, unit, notes,
-        urgency: sUrgency, status: 'pending',
-        time, createdAt: serverTimestamp()
-      });
-      document.getElementById('sRecTime').textContent = time;
-      document.getElementById('sRecName').textContent = name;
-      document.getElementById('sRecItems').textContent = items;
-      document.getElementById('sRecUnit').textContent = unit;
-      document.getElementById('sRecUrg').textContent = urgencyLabel[sUrgency];
-      document.getElementById('supplyBody').style.display = 'none';
-      document.getElementById('supplySuccess').style.display = 'flex';
-    } catch(e) {
-      showErr('supplyErr', 'Could not send. Check your connection and try again.');
-      btn.disabled = false;
-      btn.innerHTML = '↑ Send Request';
-    }
-  };
-
-  window.resetSupply = function() {
-    document.getElementById('supplySuccess').style.display = 'none';
-    document.getElementById('supplyBody').style.display = 'flex';
-    ['sName','sPhone','sItems','sUnit','sNotes'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('sQty').value = '1';
-    document.querySelectorAll('#sUrgencyGrp .chip').forEach(c => c.classList.remove('selected'));
-    document.querySelector('#sUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
-    sUrgency = 'normal';
-    clearErr('supplyErr');
-    const btn = document.getElementById('sSubmit');
-    btn.disabled = false;
-    btn.innerHTML = '↑ Send Request';
-  };
-
-  // SUBMIT PURCHASE
-  window.submitPurchase = async function() {
-    clearErr('purchaseErr');
-    const name = document.getElementById('pName').value.trim();
-    const phone = document.getElementById('pPhone').value.trim();
-    const item = document.getElementById('pItem').value.trim();
-    const qty = parseInt(document.getElementById('pQty').value) || 1;
-    const unit = document.getElementById('pUnit').value.trim();
-    const cost = document.getElementById('pCost').value.trim();
-    const reason = document.getElementById('pReason').value.trim();
-    if (!name) return showErr('purchaseErr', 'Enter your name.');
-    if (!item) return showErr('purchaseErr', 'Enter the item to be purchased.');
-    if (!unit) return showErr('purchaseErr', 'Enter your unit or location.');
-
-    const btn = document.getElementById('pSubmit');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Sending…';
-
-    const now = new Date();
-    const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-
-    try {
-      await addDoc(collection(db, 'requests'), {
-        type: 'purchase', name, phone, item, qty, unit, cost, reason,
-        urgency: pUrgency, status: 'pending',
-        time, createdAt: serverTimestamp()
-      });
-      document.getElementById('pRecTime').textContent = time;
-      document.getElementById('pRecName').textContent = name;
-      document.getElementById('pRecItem').textContent = (qty > 1 ? 'x' + qty + ' ' : '') + item;
-      document.getElementById('pRecUnit').textContent = unit;
-      document.getElementById('pRecUrg').textContent = pUrgencyLabel[pUrgency];
-      document.getElementById('purchaseBody').style.display = 'none';
-      document.getElementById('purchaseSuccess').style.display = 'flex';
-    } catch(e) {
-      showErr('purchaseErr', 'Could not send. Check your connection and try again.');
-      btn.disabled = false;
-      btn.innerHTML = '↑ Submit Purchase Request';
-    }
-  };
-
-  window.resetPurchase = function() {
-    document.getElementById('purchaseSuccess').style.display = 'none';
-    document.getElementById('purchaseBody').style.display = 'flex';
-    ['pName','pPhone','pItem','pUnit','pCost','pReason'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('pQty').value = '1';
-    document.querySelectorAll('#pUrgencyGrp .chip').forEach(c => c.classList.remove('selected'));
-    document.querySelector('#pUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
-    pUrgency = 'normal';
-    clearErr('purchaseErr');
-    const btn = document.getElementById('pSubmit');
-    btn.disabled = false;
-    btn.innerHTML = '↑ Submit Purchase Request';
-  };
-
-  // MANAGER LOGIN
-  window.doLogin = function() {
-    const pass = document.getElementById('mgrPass').value;
-    if (pass === MANAGER_PASS) {
-      clearErr('loginErr');
-      document.getElementById('mgrPass').value = '';
-      go('dash');
-    } else {
-      showErr('loginErr', 'Incorrect password.');
-    }
-  };
-
-  window.logout = function() { go('landing'); };
-
-  // LOAD REQUESTS
-  window.loadRequests = async function() {
-    const list = document.getElementById('requestsList');
-    list.innerHTML = '<div class="loading-state">Loading…</div>';
-    try {
-      const q = query(collection(db, 'requests'), orderBy('createdAt', 'desc'));
-      const snap = await getDocs(q);
-      allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderRequests();
-    } catch(e) {
-      list.innerHTML = '<div class="loading-state">Error loading. Check connection.</div>';
-    }
-  };
-
-  window.setTab = function(tab) {
-    currentTab = tab;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-    renderRequests();
-  };
-
-  function renderRequests() {
-    const pending = allRequests.filter(r => r.status !== 'done');
-    const supply = pending.filter(r => r.type === 'supply');
-    const purchase = pending.filter(r => r.type === 'purchase');
-    const done = allRequests.filter(r => r.status === 'done');
-
-    document.getElementById('countAll').textContent = pending.length;
-    document.getElementById('countSupply').textContent = supply.length;
-    document.getElementById('countPurchase').textContent = purchase.length;
-    document.getElementById('countDone').textContent = done.length;
-
-    let filtered;
-    if (currentTab === 'all') filtered = pending;
-    else if (currentTab === 'supply') filtered = supply;
-    else if (currentTab === 'purchase') filtered = purchase;
-    else filtered = done;
-
-    const list = document.getElementById('requestsList');
-    if (!filtered.length) {
-      list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div>No requests here yet.</div>';
-      return;
-    }
-
-    list.innerHTML = filtered.map(r => {
-      const isSupply = r.type === 'supply';
-      const isDone = r.status === 'done';
-      const urg = r.urgency || 'normal';
-      const urgMap = { normal: 'No rush', soon: 'Need it soon', urgent: 'Urgent' };
-      const pUrgMap = { normal: 'Can wait', soon: 'Need it soon', urgent: 'Blocking work' };
-      const urgLabel = isSupply ? urgMap[urg] : pUrgMap[urg];
-      const itemText = isSupply ? r.items : ((r.qty > 1 ? 'x' + r.qty + ' ' : '') + r.item);
-
-      return `<div class="req-card">
-        <div class="req-card-top">
-          <div class="req-card-row1">
-            <div class="req-name">${esc(r.name)}</div>
-            <div class="req-time">${esc(r.time || '')}</div>
-          </div>
-          <div class="req-items">${esc(itemText)}</div>
-          <div class="req-meta">
-            <span class="badge type-${r.type}">${isSupply ? 'Supply' : 'Purchase'}</span>
-            <span class="badge unit">${esc(r.unit || '')}</span>
-            <span class="badge urgency-${urg}">${urgLabel}</span>
-            <span class="badge status-${isDone ? 'done' : 'pending'}">${isDone ? '✓ Done' : 'Pending'}</span>
-          </div>
-          ${r.notes ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(r.notes)}</div>` : ''}
-          ${r.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:6px">${esc(r.reason)}</div>` : ''}
-          ${r.cost ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">Est: ${esc(r.cost)}</div>` : ''}
-        </div>
-        <div class="req-card-actions">
-          ${!isDone ? `<button class="action-btn complete-btn" onclick="markDone('${r.id}')">✓ Mark Complete</button>` : `<button class="action-btn complete-btn" onclick="markPending('${r.id}')">↩ Reopen</button>`}
-          <button class="action-btn delete-btn" onclick="deleteReq('${r.id}')">Delete</button>
-        </div>
-      </div>`;
-    }).join('');
+// ── MODAL ──
+window._openModal = window.openModal = function() {
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(() => document.getElementById('pwInput').focus(), 80);
+};
+if (window._pendingModal) { window._openModal(); delete window._pendingModal; }
+window._closeModal = window.closeModal = function() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').textContent = '';
+  document.getElementById('pwInput').classList.remove('shake');
+};
+window._handleOverlayClick = window.handleOverlayClick = function(e) { if (e.target === document.getElementById('overlay')) window.closeModal(); };
+window._handleKey = window.handleKey = function(e) { if (e.key === 'Enter') window.checkPassword(); if (e.key === 'Escape') window.closeModal(); };
+window._clearPwError = window.clearPwError = function() { document.getElementById('pwError').textContent = ''; document.getElementById('pwInput').classList.remove('shake'); };
+window._togglePw = window.togglePw = function() {
+  const inp = document.getElementById('pwInput');
+  const icon = document.getElementById('eyeIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  } else {
+    inp.type = 'password';
+    icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
   }
+};
+window._checkPassword = window.checkPassword = function() {
+  const val = document.getElementById('pwInput').value;
+  if (val === PASS) {
+    closeModal();
+    goTo('dashboard');
+  } else {
+    const inp = document.getElementById('pwInput');
+    inp.classList.add('shake');
+    document.getElementById('pwError').textContent = 'Incorrect access code.';
+    inp.value = '';
+    setTimeout(() => inp.classList.remove('shake'), 400);
+  }
+};
 
-  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// ── UTILS ──
+window._adj = window.adj = function(id, d) {
+  const el = document.getElementById(id);
+  el.value = Math.max(1, (parseInt(el.value) || 1) + d);
+};
+window._selU = window.selU = function(form, el) {
+  const grp = form === 's' ? 'sUrgencyGrp' : 'pUrgencyGrp';
+  document.querySelectorAll('#' + grp + ' .chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  if (form === 's') sUrgency = el.dataset.u;
+  else pUrgency = el.dataset.u;
+};
+function showErr(id, msg) { const b = document.getElementById(id); b.textContent = msg; b.style.display = 'block'; }
+function clearErr(id) { document.getElementById(id).style.display = 'none'; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  window.markDone = async function(id) {
-    await updateDoc(doc(db, 'requests', id), { status: 'done' });
-    const r = allRequests.find(r => r.id === id);
-    if (r) r.status = 'done';
+// ── SUBMIT SUPPLY ──
+window._submitSupply = window.submitSupply = async function() {
+  clearErr('supplyErr');
+  const name = document.getElementById('sName').value.trim();
+  const phone = document.getElementById('sPhone').value.trim();
+  const items = document.getElementById('sItems').value.trim();
+  const qty = parseInt(document.getElementById('sQty').value) || 1;
+  const unit = document.getElementById('sUnit').value.trim();
+  const notes = document.getElementById('sNotes').value.trim();
+  if (!name) return showErr('supplyErr', 'Enter your name.');
+  if (!items) return showErr('supplyErr', 'Describe what you need.');
+  if (!unit) return showErr('supplyErr', 'Enter your unit or location.');
+  const btn = document.getElementById('sSubmit');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending…';
+  const time = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+  try {
+    await addDoc(collection(db,'requests'),{type:'supply',name,phone,items,qty,unit,notes,urgency:sUrgency,status:'pending',time,createdAt:serverTimestamp()});
+    document.getElementById('sRecTime').textContent = time;
+    document.getElementById('sRecName').textContent = name;
+    document.getElementById('sRecItems').textContent = items;
+    document.getElementById('sRecUnit').textContent = unit;
+    document.getElementById('sRecUrg').textContent = urgLabel[sUrgency];
+    document.getElementById('supplyBody').style.display = 'none';
+    document.getElementById('supplySuccess').style.display = 'flex';
+  } catch(e) {
+    showErr('supplyErr','Could not send. Check your connection and try again.');
+    btn.disabled = false; btn.innerHTML = '↑ Send Request';
+  }
+};
+window._resetSupply = window.resetSupply = function() {
+  document.getElementById('supplySuccess').style.display = 'none';
+  document.getElementById('supplyBody').style.display = 'flex';
+  ['sName','sPhone','sItems','sUnit','sNotes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('sQty').value = '1';
+  document.querySelectorAll('#sUrgencyGrp .chip').forEach(c=>c.classList.remove('selected'));
+  document.querySelector('#sUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
+  sUrgency = 'normal'; clearErr('supplyErr');
+  const btn = document.getElementById('sSubmit');
+  btn.disabled = false; btn.innerHTML = '↑ Send Request';
+};
+
+// ── SUBMIT PURCHASE ──
+window._submitPurchase = window.submitPurchase = async function() {
+  clearErr('purchaseErr');
+  const name = document.getElementById('pName').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  const item = document.getElementById('pItem').value.trim();
+  const qty = parseInt(document.getElementById('pQty').value) || 1;
+  const unit = document.getElementById('pUnit').value.trim();
+  const cost = document.getElementById('pCost').value.trim();
+  const reason = document.getElementById('pReason').value.trim();
+  if (!name) return showErr('purchaseErr','Enter your name.');
+  if (!item) return showErr('purchaseErr','Enter the item to be purchased.');
+  if (!unit) return showErr('purchaseErr','Enter your unit or location.');
+  const btn = document.getElementById('pSubmit');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending…';
+  const time = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+  try {
+    await addDoc(collection(db,'requests'),{type:'purchase',name,phone,item,qty,unit,cost,reason,urgency:pUrgency,status:'pending',time,createdAt:serverTimestamp()});
+    document.getElementById('pRecTime').textContent = time;
+    document.getElementById('pRecName').textContent = name;
+    document.getElementById('pRecItem').textContent = (qty>1?'x'+qty+' ':'')+item;
+    document.getElementById('pRecUnit').textContent = unit;
+    document.getElementById('pRecUrg').textContent = pUrgLabel[pUrgency];
+    document.getElementById('purchaseBody').style.display = 'none';
+    document.getElementById('purchaseSuccess').style.display = 'flex';
+  } catch(e) {
+    showErr('purchaseErr','Could not send. Check your connection and try again.');
+    btn.disabled = false; btn.innerHTML = '↑ Submit Purchase Request';
+  }
+};
+window._resetPurchase = window.resetPurchase = function() {
+  document.getElementById('purchaseSuccess').style.display = 'none';
+  document.getElementById('purchaseBody').style.display = 'flex';
+  ['pName','pPhone','pItem','pUnit','pCost','pReason'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pQty').value = '1';
+  document.querySelectorAll('#pUrgencyGrp .chip').forEach(c=>c.classList.remove('selected'));
+  document.querySelector('#pUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
+  pUrgency = 'normal'; clearErr('purchaseErr');
+  const btn = document.getElementById('pSubmit');
+  btn.disabled = false; btn.innerHTML = '↑ Submit Purchase Request';
+};
+
+// ── DASHBOARD ──
+async function _loadRequestsImpl() {
+  const list = document.getElementById('requestsList');
+  list.innerHTML = '<div class="loading-state">Loading…</div>';
+  try {
+    const q = query(collection(db,'requests'), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
+    allRequests = snap.docs.map(d=>({id:d.id,...d.data()}));
     renderRequests();
-  };
-
-  window.markPending = async function(id) {
-    await updateDoc(doc(db, 'requests', id), { status: 'pending' });
-    const r = allRequests.find(r => r.id === id);
-    if (r) r.status = 'pending';
-    renderRequests();
-  };
-
-  window.deleteReq = async function(id) {
-    if (!confirm('Delete this request?')) return;
-    await deleteDoc(doc(db, 'requests', id));
-    allRequests = allRequests.filter(r => r.id !== id);
-    renderRequests();
-  };
+  } catch(e) {
+    list.innerHTML = '<div class="loading-state">Error loading. Check your connection.</div>';
+  }
+}
+window._loadRequests = window.loadRequests = _loadRequestsImpl;
+window._setTab = window.setTab = function(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');
+  renderRequests();
+};
+function renderRequests() {
+  const pending = allRequests.filter(r=>r.status!=='done');
+  const supply  = pending.filter(r=>r.type==='supply');
+  const purchase= pending.filter(r=>r.type==='purchase');
+  const done    = allRequests.filter(r=>r.status==='done');
+  document.getElementById('countAll').textContent = pending.length;
+  document.getElementById('countSupply').textContent = supply.length;
+  document.getElementById('countPurchase').textContent = purchase.length;
+  document.getElementById('countDone').textContent = done.length;
+  let filtered = currentTab==='all'?pending:currentTab==='supply'?supply:currentTab==='purchase'?purchase:done;
+  const list = document.getElementById('requestsList');
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>No requests here yet.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(r => {
+    const isS = r.type==='supply';
+    const isDone = r.status==='done';
+    const urg = r.urgency||'normal';
+    const urgMap = isS ? urgLabel : pUrgLabel;
+    const itemText = isS ? esc(r.items) : (r.qty>1?'x'+r.qty+' ':'')+esc(r.item);
+    const extra = r.notes||r.reason ? `<div class="req-extra">${esc(r.notes||r.reason)}</div>` : '';
+    const costLine = r.cost ? `<div class="req-extra">Est: ${esc(r.cost)}</div>` : '';
+    return `<div class="req-card">
+      <div class="req-card-top">
+        <div class="req-card-row1">
+          <div class="req-name">${esc(r.name)}</div>
+          <div class="req-time">${esc(r.time||'')}</div>
+        </div>
+        <div class="req-items">${itemText}</div>
+        <div class="req-meta">
+          <span class="badge type-${r.type}">${isS?'Supply':'Purchase'}</span>
+          <span class="badge unit">${esc(r.unit||'')}</span>
+          <span class="badge urgency-${urg}">${urgMap[urg]}</span>
+          <span class="badge status-${isDone?'done':'pending'}">${isDone?'✓ Done':'Pending'}</span>
+        </div>
+        ${extra}${costLine}
+      </div>
+      <div class="req-card-actions">
+        ${!isDone
+          ? `<button class="action-btn complete-btn" onclick="markDone('${r.id}')">✓ Mark Complete</button>`
+          : `<button class="action-btn complete-btn" onclick="markPending('${r.id}')">↩ Reopen</button>`
+        }
+        <button class="action-btn delete-btn" onclick="deleteReq('${r.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window._markDone = window.markDone = async function(id) {
+  await updateDoc(doc(db,'requests',id),{status:'done'});
+  const r = allRequests.find(r=>r.id===id); if(r) r.status='done';
+  renderRequests();
+};
+window._markPending = window.markPending = async function(id) {
+  await updateDoc(doc(db,'requests',id),{status:'pending'});
+  const r = allRequests.find(r=>r.id===id); if(r) r.status='pending';
+  renderRequests();
+};
+window._deleteReq = window.deleteReq = async function(id) {
+  if(!confirm('Delete this request?')) return;
+  await deleteDoc(doc(db,'requests',id));
+  allRequests = allRequests.filter(r=>r.id!==id);
+  renderRequests();
+};
 </script>
 </body>
 </html>
