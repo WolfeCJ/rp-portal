@@ -173,8 +173,8 @@ body::after {
 .modal-sub { font-size: 13px; color: rgba(232,201,154,0.4); text-align: center; margin-top: -12px; line-height: 1.5; }
 .pw-wrap { width: 100%; position: relative; }
 .pw-input {
-  font-family: inherit; font-size: 20px; letter-spacing: 0.25em; color: white;
-  background: rgba(255,255,255,0.05); border: 1.5px solid rgba(232,201,154,0.15);
+  font-family: inherit; font-size: 20px; letter-spacing: 0.1em; color: #0D1B2A;
+  background: white; border: 1.5px solid rgba(232,201,154,0.4);
   border-radius: 11px; padding: 14px 48px 14px 18px; width: 100%; text-align: center;
   -webkit-appearance: none; transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -732,7 +732,7 @@ window._togglePw = window.togglePw = function() {
   }
 };
 window._checkPassword = window.checkPassword = function() {
-  const val = document.getElementById('pwInput').value;
+  const val = document.getElementById('pwInput').value.trim();
   if (val === PASS) {
     closeModal();
     goTo('dashboard');
