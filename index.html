@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Pegher — Subcontractor Request Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0D1B2A;
+    --navy-2:  #152336;
+    --navy-3:  #1E3148;
+    --gold:    #E8C99A;
+    --gold-2:  #D4A96A;
+    --gold-3:  #C49050;
+    --off-white: #F5F2ED;
+    --text:    #0D1B2A;
+    --muted:   #6B7E94;
+    --border:  #D8DFE8;
+    --success: #2D7A5F;
+    --success-bg: #EBF7F2;
+    --error:   #B84040;
+    --purchase: #3A6BA8;
+    --purchase-bg: #EBF1FA;
+    --bg: #ECEAE5;
+  }
+
+  html { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.025'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  header {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(232,201,154,0.11) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(232,201,154,0.5) 30%, rgba(232,201,154,0.7) 50%, rgba(232,201,154,0.5) 70%, transparent 100%);
+    z-index: 2;
+  }
+
+  .header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 24px 28px;
+    position: relative;
+    z-index: 1;
+    gap: 8px;
+  }
+
+  .header-logo-mark {
+    width: 40px; height: 40px;
+    background: rgba(232,201,154,0.1);
+    border: 1px solid rgba(232,201,154,0.18);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 4px;
+    color: var(--gold-2);
+  }
+
+  .wordmark-name {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1;
+    text-align: center;
+    opacity: 0.95;
+  }
+  .wordmark-sub {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(232,201,154,0.4);
+    text-align: center;
+  }
+
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(232,201,154,0.08);
+    border: 1px solid rgba(232,201,154,0.14);
+    border-radius: 20px;
+    padding: 5px 12px;
+    margin-top: 2px;
+  }
+  .header-pill-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold-2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.4)} }
+  .header-pill-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(232,201,154,0.55);
+  }
+
+  main {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 24px 14px 72px;
+  }
+
+  .landing-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    transform-origin: top center;
+  }
+  .landing-screen.exiting {
+    opacity: 0;
+    transform: scale(0.97) translateY(-6px);
+    pointer-events: none;
+  }
+
+  .landing-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    padding: 0 2px;
+  }
+  .landing-eyebrow-line { flex: 1; height: 1px; background: rgba(13,27,42,0.1); }
+  .landing-eyebrow-text {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(13,27,42,0.3);
+    white-space: nowrap;
+  }
+
+  .option-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(13,27,42,0.06), 0 6px 24px rgba(13,27,42,0.08);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    transition: box-shadow 0.18s, border-color 0.18s, transform 0.12s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    overflow: hidden;
+  }
+  .option-card:hover { box-shadow: 0 4px 20px rgba(13,27,42,0.14); transform: translateY(-2px); }
+  .option-card:active { transform: translateY(0); box-shadow: 0 1px 6px rgba(13,27,42,0.1); }
+  .option-card.supply { border-color: rgba(212,169,106,0.25); }
+  .option-card.supply:hover { border-color: rgba(212,169,106,0.6); }
+  .option-card.purchase { border-color: rgba(58,107,168,0.2); }
+  .option-card.purchase:hover { border-color: rgba(58,107,168,0.5); }
+
+  .option-accent { width: 5px; align-self: stretch; flex-shrink: 0; }
+  .option-card.supply .option-accent { background: linear-gradient(180deg, var(--gold-2) 0%, var(--gold-3) 100%); }
+  .option-card.purchase .option-accent { background: linear-gradient(180deg, #5A8FC8 0%, #2A5090 100%); }
+
+  .option-inner { display: flex; align-items: center; gap: 16px; padding: 20px 18px; flex: 1; }
+
+  .option-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .option-icon.supply {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1E3148 100%);
+    color: var(--gold-2);
+    box-shadow: 0 2px 8px rgba(13,27,42,0.2);
+  }
+  .option-icon.purchase {
+    background: linear-gradient(135deg, #1A3A70 0%, #3A6BA8 100%);
+    color: #9AC0E8;
+    box-shadow: 0 2px 8px rgba(26,58,112,0.25);
+  }
+
+  .option-text { flex: 1; min-width: 0; }
+  .option-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.2; }
+  .option-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  .option-arrow {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .option-card.supply .option-arrow { background: rgba(212,169,106,0.1); color: var(--gold-2); }
+  .option-card.purchase .option-arrow { background: rgba(58,107,168,0.1); color: var(--purchase); }
+
+  .form-screen { display: none; opacity: 0; }
+  .form-screen.active { display: block; opacity: 0; }
+  .form-screen.entered { animation: slideIn 0.24s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px) scale(0.98); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes fadeSlideOut {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(-14px); }
+  }
+  .form-screen.exiting { animation: fadeSlideOut 0.18s ease forwards; }
+
+  .form-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .back-to-landing {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; font-family: inherit;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    cursor: pointer; padding: 4px 0; letter-spacing: 0.03em;
+    transition: color 0.15s;
+  }
+  .back-to-landing:hover { color: var(--navy); }
+
+  .history-toggle-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: white; border: 1.5px solid var(--border); border-radius: 20px;
+    font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--muted);
+    cursor: pointer; padding: 5px 12px;
+    transition: color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    box-shadow: 0 1px 3px rgba(13,27,42,0.05);
+  }
+  .history-toggle-btn:hover { color: var(--navy); border-color: var(--gold-2); }
+  .history-toggle-btn.purchase-toggle:hover { border-color: var(--purchase); color: var(--purchase); }
+  .history-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); display: none; }
+  .history-badge-dot.visible { display: inline-block; }
+  .history-badge-dot.purchase { background: var(--purchase); }
+
+  .card {
+    background: white; border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(13,27,42,0.06), 0 8px 32px rgba(13,27,42,0.09);
+    overflow: hidden; border: 1px solid rgba(13,27,42,0.04);
+  }
+  .card-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+    padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(232,201,154,0.08);
+    position: relative; overflow: hidden;
+  }
+  .card-header::after {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(232,201,154,0.04); pointer-events: none;
+  }
+  .card-header.purchase-header {
+    background: linear-gradient(135deg, #122850 0%, #2A4F82 100%);
+    border-bottom-color: rgba(168,200,240,0.08);
+  }
+  .card-header-icon {
+    width: 34px; height: 34px; background: rgba(232,201,154,0.12);
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--gold-2); border: 1px solid rgba(232,201,154,0.1);
+  }
+  .card-header.purchase-header .card-header-icon { background: rgba(168,200,240,0.12); color: #9AC0E8; border-color: rgba(168,200,240,0.1); }
+  .card-header-title { font-size: 14px; font-weight: 700; color: var(--gold); letter-spacing: 0.01em; }
+  .card-header.purchase-header .card-header-title { color: #A8C8F0; }
+  .card-header-sub { font-size: 11px; color: rgba(232,201,154,0.4); margin-top: 2px; }
+  .card-header.purchase-header .card-header-sub { color: rgba(168,200,240,0.38); }
+
+  .card-body { padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 15px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 11px; font-weight: 700; color: rgba(13,27,42,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
+  label span.req { color: var(--gold-3); margin-left: 2px; }
+  input, textarea, select {
+    font-family: inherit; font-size: 15px; color: var(--text);
+    background: #F7F7F5; border: 1.5px solid #E4E8EE; border-radius: 10px;
+    padding: 11px 14px; width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(107,126,148,0.6); }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--gold-2);
+    box-shadow: 0 0 0 3px rgba(212,169,106,0.13); background: white;
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .qty-stepper {
+    display: flex; align-items: stretch; gap: 0;
+    border: 1.5px solid #E4E8EE; border-radius: 10px;
+    overflow: hidden; background: #F7F7F5;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .qty-stepper:focus-within { border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); background: white; }
+  .qty-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 18px; font-weight: 300;
+    color: var(--muted); padding: 0 14px;
+    transition: background 0.12s, color 0.12s;
+    flex-shrink: 0; line-height: 1;
+    border-right: 1.5px solid #E4E8EE;
+  }
+  .qty-btn:last-child { border-right: none; border-left: 1.5px solid #E4E8EE; }
+  .qty-btn:hover { background: #EEF0F4; color: var(--navy); }
+  .qty-stepper input[type=number] {
+    border: none; border-radius: 0; background: none;
+    text-align: center; font-size: 15px; font-weight: 600;
+    color: var(--text); padding: 11px 8px;
+    flex: 1; min-width: 0; width: 100%;
+    -moz-appearance: textfield; box-shadow: none;
+  }
+  .qty-stepper input[type=number]:focus { box-shadow: none; background: none; border-color: transparent; }
+  .qty-stepper input[type=number]::-webkit-inner-spin-button,
+  .qty-stepper input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 20px;
+    border: 1.5px solid var(--border); background: #F7F7F5;
+    font-family: inherit; font-size: 12.5px; font-weight: 500;
+    color: var(--muted); cursor: pointer; transition: all 0.12s;
+  }
+  .chip:hover { border-color: rgba(212,169,106,0.5); color: var(--navy); background: white; }
+  .chip.selected { border-color: var(--gold-2); background: rgba(212,169,106,0.08); color: var(--navy); font-weight: 600; }
+  .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .chip[data-urgency="normal"] .chip-dot { background: #5B9A6A; }
+  .chip[data-urgency="soon"]   .chip-dot { background: #D4A030; }
+  .chip[data-urgency="urgent"] .chip-dot { background: #C04040; }
+
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); margin: 2px 0; }
+
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(13,27,42,0.35);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 3px; height: 11px;
+    background: var(--gold-2); border-radius: 2px; opacity: 0.5;
+  }
+
+  .submit-btn {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, #0D1B2A 0%, #1E3148 100%);
+    color: var(--gold); font-family: inherit; font-size: 13.5px;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid rgba(232,201,154,0.14); border-radius: 10px;
+    cursor: pointer; transition: all 0.15s;
+    margin-top: 4px; display: flex; align-items: center;
+    justify-content: center; gap: 8px; min-height: 50px;
+    box-shadow: 0 2px 8px rgba(13,27,42,0.2);
+  }
+  .submit-btn:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(13,27,42,0.3); transform: translateY(-1px); background: linear-gradient(135deg, #122236 0%, #243D58 100%); }
+  .submit-btn:active:not(:disabled) { transform: translateY(0); box-shadow: 0 2px 8px rgba(13,27,42,0.2); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .submit-btn.purchase-btn {
+    background: linear-gradient(135deg, #122850 0%, #2A4F82 100%);
+    color: #A8C8F0; border-color: rgba(168,200,240,0.14);
+    box-shadow: 0 2px 8px rgba(26,58,112,0.25);
+  }
+  .submit-btn.purchase-btn:hover:not(:disabled) { background: linear-gradient(135deg, #18305C 0%, #345A90 100%); box-shadow: 0 6px 20px rgba(26,58,112,0.35); }
+
+  .new-request-btn {
+    background: white; color: var(--muted);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 11px 24px; cursor: pointer;
+    transition: border-color 0.15s, color 0.15s; width: 100%;
+  }
+  .new-request-btn:hover { border-color: var(--gold-2); color: var(--navy); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(232,201,154,0.25); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; }
+
+  .error-banner { display: none; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 10px 14px; font-size: 13px; color: var(--error); font-weight: 500; }
+
+  .urgency-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+  .urgency-badge.normal { background: rgba(91,154,106,0.12); color: #3A7A4A; }
+  .urgency-badge.soon   { background: rgba(212,160,48,0.12); color: #8A6010; }
+  .urgency-badge.urgent { background: rgba(192,64,64,0.12); color: #A03030; }
+
+  .success-screen {
+    display: none; flex-direction: column; align-items: center;
+    text-align: center; padding: 32px 24px 28px; gap: 10px;
+  }
+  .success-icon {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--success-bg);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2px; border: 2px solid rgba(45,122,95,0.15);
+  }
+  .success-icon.purchase-icon { background: var(--purchase-bg); border-color: rgba(58,107,168,0.15); }
+  .success-title { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+  .success-sub { font-size: 13px; color: var(--muted); max-width: 280px; line-height: 1.55; }
+  .success-receipt { width: 100%; background: #F9F8F6; border: 1px solid var(--border); border-radius: 11px; overflow: hidden; margin: 8px 0; }
+  .receipt-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F0EDE7; border-bottom: 1px solid var(--border); }
+  .receipt-label { font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: 0.06em; text-transform: uppercase; }
+  .receipt-time-txt { font-size: 11px; color: var(--muted); }
+  .receipt-rows { padding: 2px 0; }
+  .receipt-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; gap: 12px; border-bottom: 1px solid var(--border); }
+  .receipt-row:last-child { border-bottom: none; }
+  .receipt-key { font-size: 11.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .receipt-val { font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: right; }
+
+  footer { text-align: center; color: rgba(13,27,42,0.22); font-size: 10.5px; margin-top: 32px; padding-bottom: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .history-card { background: white; border-radius: 14px; box-shadow: 0 2px 12px rgba(13,27,42,0.07); overflow: hidden; margin-top: 16px; border: 1px solid rgba(13,27,42,0.04); }
+  .history-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%); padding: 12px 16px; }
+  .history-title { color: var(--gold); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .history-empty { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .history-item { padding: 12px 16px; border-bottom: 1px solid rgba(13,27,42,0.05); display: flex; flex-direction: column; gap: 4px; }
+  .history-item:last-child { border-bottom: none; }
+  .history-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .history-item-items { font-size: 13px; font-weight: 600; color: var(--navy); flex: 1; }
+  .history-status { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px; white-space: nowrap; }
+  .history-status.pending { background: rgba(212,160,48,0.12); color: #8A6010; }
+  .history-status.fulfilled { background: rgba(45,122,95,0.12); color: #2D7A5F; }
+  .history-item-meta { font-size: 11px; color: var(--muted); }
+
+  @media (min-width: 600px) {
+    main { max-width: 620px; padding: 32px 24px 80px; }
+    .header-top { padding: 52px 32px 32px; gap: 10px; }
+    .wordmark-name { font-size: 22px; }
+    .card-body { padding: 26px 26px 30px; }
+    .submit-btn { padding: 17px; font-size: 14px; }
+  }
+  @media (max-width: 599px) {
+    input, select, textarea { font-size: 16px !important; }
+    .submit-btn { min-height: 52px; }
+    .new-request-btn { min-height: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; }
+    * { transition: none !important; }
+    .header-pill-dot { animation: none; }
+    @keyframes slideIn { from { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-logo-mark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="wordmark-name">Rice Pegher</div>
+    <div class="wordmark-sub">Construction LLC</div>
+    <div class="header-pill">
+      <div class="header-pill-dot"></div>
+      <span class="header-pill-text">Sub Portal — Live</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="landing-screen" id="landingScreen">
+    <div class="landing-eyebrow">
+      <div class="landing-eyebrow-line"></div>
+      <div class="landing-eyebrow-text">What do you need?</div>
+      <div class="landing-eyebrow-line"></div>
+    </div>
+
+    <button class="option-card supply" onclick="showForm('supply')">
+      <div class="option-accent"></div>
+      <div class="option-inner">
+        <div class="option-icon supply">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="option-text">
+          <div class="option-title">Supply Request</div>
+          <div class="option-desc">Tools, materials, or hardware already on site — need something sent from storage.</div>
+        </div>
+        <div class="option-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </button>
+
+    <button class="option-card purchase" onclick="showForm('purchase')">
+      <div class="option-accent"></div>
+      <div class="option-inner">
+        <div class="option-icon purchase">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div class="option-text">
+          <div class="option-title">Purchase Request</div>
+          <div class="option-desc">Ran out of a material or need new equipment — manager will approve the order.</div>
+        </div>
+        <div class="option-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Supply Form -->
+  <div class="form-screen" id="supplyScreen">
+    <div class="form-top-row">
+      <button class="back-to-landing" onclick="showLanding()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <button class="history-toggle-btn" id="supplyHistoryToggle" onclick="toggleHistory('supply')">
+        <div class="history-badge-dot" id="supplyHistoryDot"></div>
+        View History
+      </button>
+    </div>
+    <div class="card" id="supplyCard">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="card-header-title">Supply Request</div>
+          <div class="card-header-sub">Your manager will be notified immediately</div>
+        </div>
+      </div>
+      <div class="card-body" id="supplyBody">
+        <div class="error-banner" id="supplyError"></div>
+        <div class="section-label">About You</div>
+        <div class="field">
+          <label for="supplyName">Your Name <span class="req">*</span></label>
+          <input type="text" id="supplyName" placeholder="First and last name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="supplyPhone">Phone <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></label>
+          <input type="tel" id="supplyPhone" placeholder="In case we need to reach you" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">What You Need</div>
+        <div class="field">
+          <label for="supplyItems">Item(s) Requested <span class="req">*</span></label>
+          <textarea id="supplyItems" placeholder="e.g. 4-inch screws, DeWalt drill, 5/8 drywall"></textarea>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="supplyQty">Quantity <span class="req">*</span></label>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="adjustQty('supplyQty',-1)">−</button>
+              <input type="number" id="supplyQty" placeholder="1" min="1" inputmode="numeric">
+              <button type="button" class="qty-btn" onclick="adjustQty('supplyQty',1)">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="supplyUnit">Unit / Location <span class="req">*</span></label>
+            <input type="text" id="supplyUnit" placeholder="e.g. Unit 204B" inputmode="text">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">How Soon?</div>
+        <div class="chip-group" id="supplyUrgencyGroup">
+          <button class="chip selected" data-urgency="normal" onclick="selectUrgency('supply',this)"><div class="chip-dot"></div> No rush</button>
+          <button class="chip" data-urgency="soon" onclick="selectUrgency('supply',this)"><div class="chip-dot"></div> Need it soon</button>
+          <button class="chip" data-urgency="urgent" onclick="selectUrgency('supply',this)"><div class="chip-dot"></div> Urgent</button>
+        </div>
+        <div class="field">
+          <label for="supplyNotes">Notes <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></label>
+          <input type="text" id="supplyNotes" placeholder="Anything else we should know?">
+        </div>
+        <button class="submit-btn" id="supplySubmitBtn" onclick="submitSupply()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Request
+        </button>
+      </div>
+      <div class="success-screen" id="supplySuccess">
+        <div class="success-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D7A5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">Request Sent!</div>
+        <div class="success-sub" id="supplySuccessSub">Your manager has been notified and will get this to you.</div>
+        <div class="success-receipt">
+          <div class="receipt-header">
+            <span class="receipt-label">Supply Request</span>
+            <span class="receipt-time-txt" id="supplyReceiptTime"></span>
+          </div>
+          <div class="receipt-rows">
+            <div class="receipt-row"><span class="receipt-key">From</span><span class="receipt-val" id="supplyReceiptName"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Items</span><span class="receipt-val" id="supplyReceiptItems"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Unit</span><span class="receipt-val" id="supplyReceiptUnit"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Urgency</span><span class="receipt-val" id="supplyReceiptUrgency"></span></div>
+          </div>
+        </div>
+        <button class="new-request-btn" onclick="resetSupply()">Submit another request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Form -->
+  <div class="form-screen" id="purchaseScreen">
+    <div class="form-top-row">
+      <button class="back-to-landing" onclick="showLanding()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <button class="history-toggle-btn purchase-toggle" id="purchaseHistoryToggle" onclick="toggleHistory('purchase')">
+        <div class="history-badge-dot purchase" id="purchaseHistoryDot"></div>
+        View History
+      </button>
+    </div>
+    <div class="card" id="purchaseCard">
+      <div class="card-header purchase-header">
+        <div class="card-header-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div>
+          <div class="card-header-title">Purchase Request</div>
+          <div class="card-header-sub">Manager will review and approve the order</div>
+        </div>
+      </div>
+      <div class="card-body" id="purchaseBody">
+        <div class="error-banner" id="purchaseError"></div>
+        <div class="section-label">About You</div>
+        <div class="field">
+          <label for="purchaseName">Your Name <span class="req">*</span></label>
+          <input type="text" id="purchaseName" placeholder="First and last name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="purchasePhone">Phone <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></label>
+          <input type="tel" id="purchasePhone" placeholder="In case we need to reach you" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">What Needs to Be Purchased</div>
+        <div class="field">
+          <label for="purchaseItem">Item / Material <span class="req">*</span></label>
+          <input type="text" id="purchaseItem" placeholder="e.g. 2×4 lumber, PVC fittings, concrete mix">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="purchaseQty">Quantity <span class="req">*</span></label>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="adjustQty('purchaseQty',-1)">−</button>
+              <input type="number" id="purchaseQty" placeholder="1" min="1" inputmode="numeric">
+              <button type="button" class="qty-btn" onclick="adjustQty('purchaseQty',1)">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="purchaseUnit2">Unit / Location <span class="req">*</span></label>
+            <input type="text" id="purchaseUnit2" placeholder="e.g. Unit 204B">
+          </div>
+        </div>
+        <div class="field">
+          <label for="purchaseEstCost">Estimated Cost <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></label>
+          <input type="text" id="purchaseEstCost" placeholder="e.g. $45" inputmode="decimal">
+        </div>
+        <div class="divider"></div>
+        <div class="section-label">Priority</div>
+        <div class="chip-group" id="purchaseUrgencyGroup">
+          <button class="chip selected" data-urgency="normal" onclick="selectUrgency('purchase',this)"><div class="chip-dot"></div> Can wait</button>
+          <button class="chip" data-urgency="soon" onclick="selectUrgency('purchase',this)"><div class="chip-dot"></div> Need it soon</button>
+          <button class="chip" data-urgency="urgent" onclick="selectUrgency('purchase',this)"><div class="chip-dot"></div> Blocking work</button>
+        </div>
+        <div class="field">
+          <label for="purchaseReason">Why It's Needed <span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;font-size:10px;">(optional)</span></label>
+          <textarea id="purchaseReason" placeholder="Briefly explain what you ran out of or what this is for" style="min-height:70px"></textarea>
+        </div>
+        <button class="submit-btn purchase-btn" id="purchaseSubmitBtn" onclick="submitPurchase()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Submit Purchase Request
+        </button>
+      </div>
+      <div class="success-screen" id="purchaseSuccess">
+        <div class="success-icon purchase-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A6BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">Purchase Request Sent!</div>
+        <div class="success-sub">Your manager will review and approve the order.</div>
+        <div class="success-receipt">
+          <div class="receipt-header">
+            <span class="receipt-label">Purchase Request</span>
+            <span class="receipt-time-txt" id="purchaseReceiptTime"></span>
+          </div>
+          <div class="receipt-rows">
+            <div class="receipt-row"><span class="receipt-key">From</span><span class="receipt-val" id="purchaseReceiptName"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Item</span><span class="receipt-val" id="purchaseReceiptItem"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Unit</span><span class="receipt-val" id="purchaseReceiptUnit"></span></div>
+            <div class="receipt-row"><span class="receipt-key">Priority</span><span class="receipt-val" id="purchaseReceiptUrgency"></span></div>
+          </div>
+        </div>
+        <button class="new-request-btn" onclick="resetPurchase()">Submit another request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="history-card" id="historyCard" style="display:none">
+    <div class="history-header" id="historyHeader">
+      <div class="history-title" id="historyTitle">Your Request History</div>
+    </div>
+    <div id="historyList"><div class="history-empty">No requests yet.</div></div>
+  </div>
+</main>
+
+<footer>Rice Pegher Construction LLC &nbsp;·&nbsp; Subcontractor Portal</footer>
+
+<script>
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9jDNrFFn0uNQKLIvir09kdkNl0K0bwnVVYWslNmO0E-8QYv3mdKiXLwqh6yeWxcsR/exec';
+  const SUB_NAME_KEY = 'rp_sub_name';
+  let supplyUrgency = 'normal';
+  let purchaseUrgency = 'normal';
+  const urgencyLabels = { normal: 'No rush', soon: 'Need it soon', urgent: 'Urgent' };
+  const purchaseUrgencyLabels = { normal: 'Can wait', soon: 'Need it soon', urgent: 'Blocking work' };
+  const urgencyClasses = { normal: 'normal', soon: 'soon', urgent: 'urgent' };
+  let historyVisible = false;
+  let currentFormType = 'supply';
+
+  function postToGAS(data) {
+    return fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+  }
+
+  function toggleHistory(type) {
+    historyVisible = !historyVisible;
+    const card = document.getElementById('historyCard');
+    const btn = document.getElementById(type === 'supply' ? 'supplyHistoryToggle' : 'purchaseHistoryToggle');
+    if (historyVisible) {
+      card.style.display = 'block';
+      renderHistory(type);
+      btn.innerHTML = btn.innerHTML.replace('View History', 'Hide History');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      card.style.display = 'none';
+      btn.innerHTML = btn.innerHTML.replace('Hide History', 'View History');
+    }
+  }
+
+  function updateHistoryDot(type) {
+    try {
+      const key = type === 'purchase' ? 'rp_purchase_requests' : 'rp_pending_requests';
+      const records = JSON.parse(localStorage.getItem(key) || '[]');
+      const dot = document.getElementById(type === 'supply' ? 'supplyHistoryDot' : 'purchaseHistoryDot');
+      if (dot) dot.classList.toggle('visible', records.length > 0);
+    } catch {}
+  }
+
+  function showLanding() {
+    const landing = document.getElementById('landingScreen');
+    const activeForm = document.querySelector('.form-screen.active');
+    if (activeForm) {
+      activeForm.classList.add('exiting');
+      setTimeout(() => { activeForm.classList.remove('active', 'entered', 'exiting'); activeForm.style.display = 'none'; }, 180);
+    }
+    document.getElementById('historyCard').style.display = 'none';
+    landing.style.display = '';
+    landing.classList.remove('exiting');
+    requestAnimationFrame(() => { landing.style.opacity = ''; landing.style.transform = ''; });
+  }
+
+  function showForm(type) {
+    const landing = document.getElementById('landingScreen');
+    const target = type === 'supply' ? document.getElementById('supplyScreen') : document.getElementById('purchaseScreen');
+    const other  = type === 'supply' ? document.getElementById('purchaseScreen') : document.getElementById('supplyScreen');
+    landing.classList.add('exiting');
+    setTimeout(() => { landing.style.display = 'none'; landing.classList.remove('exiting'); }, 180);
+    other.classList.remove('active', 'entered', 'exiting');
+    other.style.display = 'none';
+    historyVisible = false;
+    currentFormType = type;
+    setTimeout(() => {
+      target.style.display = 'block';
+      target.classList.add('active');
+      requestAnimationFrame(() => { target.classList.add('entered'); });
+      document.getElementById('historyCard').style.display = 'none';
+      const btn = document.getElementById(type === 'supply' ? 'supplyHistoryToggle' : 'purchaseHistoryToggle');
+      if (btn) btn.innerHTML = btn.innerHTML.replace('Hide History', 'View History');
+      updateHistoryDot(type);
+    }, 150);
+  }
+
+  function adjustQty(id, delta) {
+    const input = document.getElementById(id);
+    input.value = Math.max(1, (parseInt(input.value || '1', 10) || 1) + delta);
+  }
+
+  function selectUrgency(form, el) {
+    const group = form === 'supply' ? 'supplyUrgencyGroup' : 'purchaseUrgencyGroup';
+    document.querySelectorAll('#' + group + ' .chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    if (form === 'supply') supplyUrgency = el.dataset.urgency;
+    else purchaseUrgency = el.dataset.urgency;
+  }
+
+  function showError(id, msg) {
+    const b = document.getElementById(id);
+    b.textContent = msg; b.style.display = 'block';
+    b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function clearError(id) { document.getElementById(id).style.display = 'none'; }
+
+  function renderHistory(type) {
+    const container = document.getElementById('historyList');
+    const header = document.getElementById('historyHeader');
+    const title = document.getElementById('historyTitle');
+    const isPurchase = type === 'purchase';
+    if (isPurchase) {
+      header.style.background = 'linear-gradient(135deg, #122850 0%, #2A4F82 100%)';
+      title.style.color = '#A8C8F0';
+      title.textContent = 'Your Purchase History';
+    } else {
+      header.style.background = '';
+      title.style.color = '';
+      title.textContent = 'Your Supply History';
+    }
+    try {
+      const key = isPurchase ? 'rp_purchase_requests' : 'rp_pending_requests';
+      const records = JSON.parse(localStorage.getItem(key) || '[]');
+      const sorted = records.slice().sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+      if (!sorted.length) { container.innerHTML = '<div class="history-empty">No requests yet.</div>'; return; }
+      container.innerHTML = sorted.map(r => {
+        const statusClass = r.fulfilled ? 'fulfilled' : 'pending';
+        const statusLabel = r.fulfilled ? '✓ Fulfilled' : (isPurchase ? 'Pending Approval' : 'Pending');
+        const qtyStr = r.qty && r.qty > 1 ? 'x' + r.qty + ' ' : '';
+        const itemText = r.items || r.item || '';
+        const when = r.time ? (r.date ? r.date + ' · ' : '') + r.time : '';
+        return '<div class="history-item"><div class="history-item-top"><div class="history-item-items">' + qtyStr + itemText + '</div><span class="history-status ' + statusClass + '">' + statusLabel + '</span></div><div class="history-item-meta">' + (r.unit ? r.unit + ' · ' : '') + when + '</div></div>';
+      }).join('');
+    } catch(e) { container.innerHTML = '<div class="history-empty">No requests yet.</div>'; }
+  }
+
+  async function submitSupply() {
+    clearError('supplyError');
+    const name  = document.getElementById('supplyName').value.trim();
+    const phone = document.getElementById('supplyPhone').value.trim();
+    const items = document.getElementById('supplyItems').value.trim();
+    const unit  = document.getElementById('supplyUnit').value.trim();
+    const notes = document.getElementById('supplyNotes').value.trim();
+    const qty   = parseInt(document.getElementById('supplyQty').value || '1', 10) || 1;
+    const urgency = urgencyLabels[supplyUrgency];
+    if (!name)  return showError('supplyError', 'Enter your name.');
+    if (!items) return showError('supplyError', 'Describe what you need.');
+    if (!unit)  return showError('supplyError', 'Enter your unit or location.');
+
+    const btn = document.getElementById('supplySubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>&nbsp;Sending…';
+
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    const date = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    const payload = { type: 'supply_request', name, phone, items, qty, unit, urgency, notes, date, time, timestamp: now.toISOString() };
+
+    try { await postToGAS(payload); } catch(e) {}
+    showSupplySuccess(payload);
+  }
+
+  function showSupplySuccess(p) {
+    document.getElementById('supplyBody').style.display = 'none';
+    document.getElementById('supplySuccess').style.display = 'flex';
+    document.getElementById('supplyReceiptTime').textContent = p.time;
+    document.getElementById('supplyReceiptName').textContent = p.name;
+    document.getElementById('supplyReceiptItems').textContent = p.items;
+    document.getElementById('supplyReceiptUnit').textContent = p.unit;
+    const cls = urgencyClasses[supplyUrgency];
+    document.getElementById('supplyReceiptUrgency').innerHTML = '<span class="urgency-badge ' + cls + '">' + p.urgency + '</span>';
+    document.getElementById('supplySuccessSub').textContent = p.urgency === 'Urgent'
+      ? 'Your manager has been notified — this is marked urgent.'
+      : 'Your manager has been notified and will get this to you.';
+    try {
+      const existing = JSON.parse(localStorage.getItem('rp_pending_requests') || '[]');
+      const newReq = { id: Date.now() + '_' + Math.random().toString(36).slice(2,7), name: p.name, phone: p.phone||'', items: p.items, unit: p.unit, urgency: p.urgency, notes: p.notes||'', qty: p.qty||1, timestamp: p.timestamp, date: p.date, time: p.time, fulfilled: false, type: 'supply_request' };
+      existing.push(newReq);
+      localStorage.setItem('rp_pending_requests', JSON.stringify(existing));
+    } catch(e){}
+    updateHistoryDot('supply');
+  }
+
+  function resetSupply() {
+    document.getElementById('supplySuccess').style.display = 'none';
+    document.getElementById('supplyBody').style.display = 'flex';
+    ['supplyPhone','supplyItems','supplyUnit','supplyNotes','supplyQty'].forEach(id => document.getElementById(id).value = '');
+    document.querySelectorAll('#supplyUrgencyGroup .chip').forEach(c => c.classList.remove('selected'));
+    document.querySelector('#supplyUrgencyGroup .chip[data-urgency="normal"]').classList.add('selected');
+    supplyUrgency = 'normal';
+    clearError('supplyError');
+    const btn = document.getElementById('supplySubmitBtn');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Request';
+  }
+
+  async function submitPurchase() {
+    clearError('purchaseError');
+    const name    = document.getElementById('purchaseName').value.trim();
+    const phone   = document.getElementById('purchasePhone').value.trim();
+    const item    = document.getElementById('purchaseItem').value.trim();
+    const unit    = document.getElementById('purchaseUnit2').value.trim();
+    const estCost = document.getElementById('purchaseEstCost').value.trim();
+    const reason  = document.getElementById('purchaseReason').value.trim();
+    const qty     = parseInt(document.getElementById('purchaseQty').value || '1', 10) || 1;
+    const urgency = purchaseUrgencyLabels[purchaseUrgency];
+    if (!name) return showError('purchaseError', 'Enter your name.');
+    if (!item) return showError('purchaseError', 'Enter the item that needs to be purchased.');
+    if (!unit) return showError('purchaseError', 'Enter your unit or location.');
+
+    const btn = document.getElementById('purchaseSubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>&nbsp;Sending…';
+
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    const date = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    const payload = { type: 'purchase_request', name, phone, item, qty, unit, estCost, reason, urgency, date, time, timestamp: now.toISOString() };
+
+    try { await postToGAS(payload); } catch(e) {}
+    showPurchaseSuccess(payload);
+  }
+
+  function showPurchaseSuccess(p) {
+    document.getElementById('purchaseBody').style.display = 'none';
+    document.getElementById('purchaseSuccess').style.display = 'flex';
+    document.getElementById('purchaseReceiptTime').textContent = p.time;
+    document.getElementById('purchaseReceiptName').textContent = p.name;
+    document.getElementById('purchaseReceiptItem').textContent = (p.qty > 1 ? 'x' + p.qty + ' ' : '') + p.item;
+    document.getElementById('purchaseReceiptUnit').textContent = p.unit;
+    const cls = urgencyClasses[purchaseUrgency];
+    document.getElementById('purchaseReceiptUrgency').innerHTML = '<span class="urgency-badge ' + cls + '">' + p.urgency + '</span>';
+    try {
+      const existing = JSON.parse(localStorage.getItem('rp_purchase_requests') || '[]');
+      const newReq = { id: 'pur_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), name: p.name, phone: p.phone||'', item: p.item, qty: p.qty||1, unit: p.unit, estCost: p.estCost||'', reason: p.reason||'', urgency: p.urgency, timestamp: p.timestamp, date: p.date, time: p.time, fulfilled: false, type: 'purchase_request' };
+      existing.push(newReq);
+      localStorage.setItem('rp_purchase_requests', JSON.stringify(existing));
+    } catch(e){}
+    updateHistoryDot('purchase');
+  }
+
+  function resetPurchase() {
+    document.getElementById('purchaseSuccess').style.display = 'none';
+    document.getElementById('purchaseBody').style.display = 'flex';
+    ['purchasePhone','purchaseItem','purchaseQty','purchaseUnit2','purchaseEstCost','purchaseReason'].forEach(id => document.getElementById(id).value = '');
+    document.querySelectorAll('#purchaseUrgencyGroup .chip').forEach(c => c.classList.remove('selected'));
+    document.querySelector('#purchaseUrgencyGroup .chip[data-urgency="normal"]').classList.add('selected');
+    purchaseUrgency = 'normal';
+    clearError('purchaseError');
+    const btn = document.getElementById('purchaseSubmitBtn');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit Purchase Request';
+  }
+</script>
+</body>
+</html>
