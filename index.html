@@ -6,666 +6,1510 @@
 <title>Rice Pegher — Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --navy:    #0D1B2A;
-  --navy-2:  #152336;
-  --navy-3:  #1E3148;
-  --gold:    #E8C99A;
-  --gold-2:  #D4A96A;
-  --gold-3:  #C49050;
-  --off:     #F5F2ED;
-  --muted:   rgba(232,201,154,0.45);
-  --border:  rgba(232,201,154,0.12);
-  --success: #2D7A5F;
-  --error-c: #B84040;
+  --navy:   #0D1B2A;
+  --navy-2: #152336;
+  --navy-3: #1E3148;
+  --gold:   #E8C99A;
+  --gold-2: #D4A96A;
+  --gold-3: #C49050;
+  --off:    #EDEAE4;
+  --bg:     #E8E4DC;
+  --text:   #0D1B2A;
+  --muted:  #6B7E94;
+  --border: #D8DFE8;
+  --success:#2D7A5F;
+  --success-bg:#EBF7F2;
+  --error:  #B84040;
+  --blue:   #3A6BA8;
+  --blue-2: #2D5A96;
+  --blue-bg:#EBF1FA;
 }
 
-html, body {
-  min-height: 100vh;
-  font-family: 'DM Sans', system-ui, sans-serif;
-  background: var(--navy);
-  color: white;
-  overflow-x: hidden;
-}
+html { font-family: 'DM Sans', system-ui, sans-serif; }
+body { min-height: 100vh; overflow-x: hidden; }
 
-/* background texture */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8C99A' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  pointer-events: none; z-index: 0;
-}
-body::after {
-  content: '';
-  position: fixed; inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,201,154,0.09) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(232,201,154,0.04) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(232,201,154,0.04) 0%, transparent 50%);
-  pointer-events: none; z-index: 0;
-}
+/* PAGE SYSTEM */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
 
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, transparent, var(--gold-2) 30%, var(--gold) 50%, var(--gold-2) 70%, transparent);
-  z-index: 10;
-}
-
-/* ── PAGES ── */
-.page { display: none; position: relative; z-index: 1; min-height: 100vh; }
-.page.active { display: flex; flex-direction: column; }
-
-/* ── HOME PAGE ── */
+/* ============================================================
+   HOME PAGE — dark navy
+   ============================================================ */
 #home {
-  align-items: center;
-  justify-content: center;
-  padding: 48px 20px 60px;
+  background: var(--navy);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8C99A' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  display: flex; flex-direction: column;
 }
 
-.hero {
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center; margin-bottom: 56px;
+.home-hero {
+  background: linear-gradient(180deg, #060D16 0%, var(--navy) 100%);
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid rgba(232,201,154,0.1);
 }
-.logo-mark {
-  width: 72px; height: 72px;
-  background: linear-gradient(135deg, rgba(232,201,154,0.12), rgba(232,201,154,0.06));
-  border: 1px solid rgba(232,201,154,0.2);
-  border-radius: 20px;
+.home-hero::after {
+  content:'';
+  position:absolute;inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,201,154,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.home-icon {
+  width: 56px; height: 56px;
+  background: rgba(232,201,154,0.08);
+  border: 1px solid rgba(232,201,154,0.18);
+  border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 24px;
+  margin: 0 auto 20px;
+  position: relative; z-index: 1;
 }
-.wordmark {
-  font-size: clamp(22px, 5vw, 30px); font-weight: 700;
-  letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.1;
-  background: linear-gradient(135deg, #F5E0B8 0%, #E8C99A 40%, #C9A05A 70%, #E8C99A 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  filter: drop-shadow(0 0 24px rgba(232,201,154,0.35));
-  margin-bottom: 8px;
-}
-.wordmark-sub {
-  font-size: 13px; font-weight: 400; color: var(--muted);
-  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
-}
-.hero-rule { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); margin-bottom: 24px; }
-.hero-tagline { font-size: 16px; color: rgba(232,201,154,0.5); max-width: 320px; line-height: 1.6; }
 
-.cards { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; }
+.home-name {
+  font-size: 28px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  background: linear-gradient(135deg, #F5E0B8 0%, #E8C99A 40%, #C9A05A 70%, #E8C99A 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(232,201,154,0.35));
+  position: relative; z-index: 1;
+  line-height: 1.1;
+}
+.home-sub {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(232,201,154,0.4);
+  margin-top: 6px; position: relative; z-index: 1;
+}
+.home-live-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(232,201,154,0.07);
+  border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 6px 14px;
+  margin-top: 18px; position: relative; z-index: 1;
+}
+.home-live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold-2);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100%{opacity:0.6;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+.home-live-text {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(232,201,154,0.55);
+}
+
+.home-body {
+  flex: 1;
+  background: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  padding: 28px 20px 48px;
+}
+.home-what {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+  text-align: center; margin-bottom: 16px;
+}
 
 .portal-card {
-  border-radius: 18px; padding: 28px 24px;
-  display: flex; flex-direction: column; gap: 20px;
-  position: relative; overflow: hidden;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s;
-  cursor: default;
-}
-.portal-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232,201,154,0.25), transparent);
-}
-.portal-card.sub {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(232,201,154,0.14);
-}
-.portal-card.sub:hover { border-color: rgba(232,201,154,0.28); background: rgba(255,255,255,0.045); transform: translateY(-1px); }
-.portal-card.manager {
-  border: 1px solid rgba(232,201,154,0.22);
-  background: linear-gradient(135deg, rgba(232,201,154,0.07) 0%, rgba(13,27,42,0.4) 100%);
-  box-shadow: inset 0 1px 0 rgba(232,201,154,0.1), 0 2px 20px rgba(0,0,0,0.3);
-}
-.portal-card.manager:hover { border-color: rgba(232,201,154,0.32); transform: translateY(-1px); }
-
-.card-top { display: flex; align-items: flex-start; gap: 14px; }
-.card-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(232,201,154,0.12); color: var(--gold); }
-.card-text { flex: 1; }
-.card-title { font-size: 17px; font-weight: 600; color: white; line-height: 1.2; margin-bottom: 5px; }
-.card-desc { font-size: 13px; color: rgba(232,201,154,0.4); line-height: 1.55; }
-
-.card-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 20px; align-self: flex-start;
-  background: rgba(232,201,154,0.1); color: rgba(232,201,154,0.6);
-  border: 1px solid rgba(232,201,154,0.15);
-}
-.live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-2); animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
-
-.btn {
-  font-family: inherit; font-size: 14px; font-weight: 600;
-  padding: 13px 20px; border-radius: 11px; border: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  transition: all 0.15s; letter-spacing: 0.01em; width: 100%;
-}
-.btn-sub {
-  background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold-3) 100%);
-  color: var(--navy); box-shadow: 0 4px 16px rgba(212,169,106,0.25);
-}
-.btn-sub:hover { box-shadow: 0 6px 22px rgba(212,169,106,0.38); transform: translateY(-1px); }
-.btn-manager {
-  background: rgba(232,201,154,0.1); color: rgba(232,201,154,0.7);
-  border: 1px solid rgba(232,201,154,0.2); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
-.btn-manager:hover { background: rgba(232,201,154,0.15); color: rgba(232,201,154,0.9); border-color: rgba(232,201,154,0.3); }
-
-/* password modal */
-.overlay {
-  position: fixed; inset: 0; background: rgba(10,18,28,0.85);
-  backdrop-filter: blur(6px); z-index: 100; display: none;
-  align-items: center; justify-content: center; padding: 20px;
-}
-.overlay.open { display: flex; }
-.modal {
-  background: var(--navy-2); border: 1px solid rgba(232,201,154,0.14);
-  border-radius: 20px; padding: 36px 28px 28px; width: 100%; max-width: 340px;
-  display: flex; flex-direction: column; align-items: center; gap: 20px;
-  position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-}
-.modal::before {
-  content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232,201,154,0.3), transparent);
-}
-.modal-icon { width: 52px; height: 52px; background: rgba(232,201,154,0.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--gold-2); }
-.modal-title { font-size: 18px; font-weight: 700; color: white; text-align: center; }
-.modal-sub { font-size: 13px; color: rgba(232,201,154,0.4); text-align: center; margin-top: -12px; line-height: 1.5; }
-.pw-wrap { width: 100%; position: relative; }
-.pw-input {
-  font-family: inherit; font-size: 20px; letter-spacing: 0.1em; color: #0D1B2A;
-  background: white; border: 1.5px solid rgba(232,201,154,0.4);
-  border-radius: 11px; padding: 14px 48px 14px 18px; width: 100%; text-align: center;
-  -webkit-appearance: none; transition: border-color 0.15s, box-shadow 0.15s;
-}
-.pw-input:focus { outline: none; border-color: rgba(232,201,154,0.4); box-shadow: 0 0 0 3px rgba(232,201,154,0.08); }
-.pw-input.shake { animation: shake 0.4s ease; border-color: var(--error-c); }
-@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
-.pw-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(232,201,154,0.35); cursor: pointer; padding: 4px; display: flex; align-items: center; }
-.pw-toggle:hover { color: rgba(232,201,154,0.6); }
-.pw-error { font-size: 12px; color: #E07070; text-align: center; min-height: 16px; margin-top: -12px; }
-.modal-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-.btn-enter { background: linear-gradient(135deg, var(--gold-2), var(--gold-3)); color: var(--navy); box-shadow: 0 4px 14px rgba(212,169,106,0.2); }
-.btn-cancel { background: transparent; color: rgba(232,201,154,0.35); border: 1px solid rgba(232,201,154,0.1); font-size: 13px; padding: 10px; }
-.btn-cancel:hover { color: rgba(232,201,154,0.55); border-color: rgba(232,201,154,0.18); }
-
-/* ── SUB FORM PAGE ── */
-#subform {
-  background: #ECEAE5;
-  color: var(--navy);
-}
-#subform .page-inner { max-width: 480px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
-
-.form-topbar {
-  background: var(--navy); padding: 16px 20px;
-  display: flex; align-items: center; gap: 12px;
-  border-bottom: 1px solid rgba(232,201,154,0.08);
-}
-.back-link {
-  background: none; border: none; color: rgba(232,201,154,0.5); cursor: pointer;
-  font-family: inherit; font-size: 13px; font-weight: 600; padding: 4px 0;
-  display: flex; align-items: center; gap: 5px; transition: color 0.15s;
-}
-.back-link:hover { color: var(--gold); }
-.topbar-title { font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; }
-.topbar-sub { font-size: 11px; color: rgba(232,201,154,0.35); margin-top: 1px; }
-
-.form-card {
-  background: white; border-radius: 16px; margin-top: 18px;
-  box-shadow: 0 1px 4px rgba(13,27,42,0.06), 0 8px 32px rgba(13,27,42,0.09);
+  background: white;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 2px 12px rgba(13,27,42,0.08), 0 1px 3px rgba(13,27,42,0.05);
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  margin-bottom: 12px;
+  position: relative;
   overflow: hidden;
 }
-.form-card-hdr {
-  background: linear-gradient(135deg, var(--navy), var(--navy-3));
-  padding: 18px 20px; border-bottom: 1px solid rgba(232,201,154,0.08);
+.portal-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
 }
-.form-card-hdr.purchase-hdr { background: linear-gradient(135deg, #122850, #2A4F82); }
-.form-card-title { font-size: 15px; font-weight: 700; color: var(--gold); }
-.form-card-hdr.purchase-hdr .form-card-title { color: #A8C8F0; }
-.form-card-sub { font-size: 11px; color: rgba(232,201,154,0.35); margin-top: 3px; }
+.portal-card.supply::before { background: var(--gold-2); }
+.portal-card.purchase::before { background: var(--blue); }
+.portal-card.manager::before { background: rgba(13,27,42,0.4); }
+.portal-card:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(13,27,42,0.13); }
+.portal-card:active { transform: scale(0.985); }
 
-.form-body { padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 15px; }
-
-.section-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  color: rgba(13,27,42,0.35); display: flex; align-items: center; gap: 8px;
+.portal-card-icon {
+  width: 48px; height: 48px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-.section-label::before { content: ''; display: inline-block; width: 3px; height: 11px; background: var(--gold-2); border-radius: 2px; opacity: 0.5; }
+.portal-card.supply .portal-card-icon { background: var(--navy); }
+.portal-card.purchase .portal-card-icon { background: var(--blue); }
+.portal-card.manager .portal-card-icon { background: var(--navy); }
 
-.field { display: flex; flex-direction: column; gap: 6px; }
-label { font-size: 11px; font-weight: 700; color: rgba(13,27,42,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
-label .opt { font-weight: 500; color: #6B7E94; text-transform: none; letter-spacing: 0; font-size: 10px; }
-input, textarea {
-  font-family: inherit; font-size: 15px; color: var(--navy); background: #F7F7F5;
-  border: 1.5px solid #E4E8EE; border-radius: 10px; padding: 11px 14px; width: 100%;
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; -webkit-appearance: none; appearance: none;
+.portal-card-info { flex: 1; }
+.portal-card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.portal-card-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.portal-card-chev {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(13,27,42,0.05);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-input::placeholder, textarea::placeholder { color: rgba(107,126,148,0.6); }
-input:focus, textarea:focus { outline: none; border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); background: white; }
-textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.divider { height: 1px; background: linear-gradient(90deg, transparent, #D8DFE8 20%, #D8DFE8 80%, transparent); }
+.portal-card.purchase .portal-card-chev { background: var(--blue-bg); }
 
-.qty-stepper { display: flex; border: 1.5px solid #E4E8EE; border-radius: 10px; overflow: hidden; background: #F7F7F5; transition: border-color 0.15s, box-shadow 0.15s; }
-.qty-stepper:focus-within { border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.13); }
-.qty-btn { background: none; border: none; cursor: pointer; font-size: 18px; font-weight: 300; color: #6B7E94; padding: 0 14px; transition: background 0.12s; flex-shrink: 0; border-right: 1.5px solid #E4E8EE; }
-.qty-btn:last-child { border-right: none; border-left: 1.5px solid #E4E8EE; }
-.qty-btn:hover { background: #EEF0F4; color: var(--navy); }
-.qty-stepper input { border: none; border-radius: 0; background: none; text-align: center; font-size: 15px; font-weight: 600; padding: 11px 8px; flex: 1; box-shadow: none; -moz-appearance: textfield; }
-.qty-stepper input:focus { box-shadow: none; background: none; border-color: transparent; }
-.qty-stepper input::-webkit-inner-spin-button, .qty-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-.chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
-.chip {
-  display: flex; align-items: center; gap: 6px; padding: 7px 13px;
-  border-radius: 20px; border: 1.5px solid #D8DFE8; background: #F7F7F5;
-  font-family: inherit; font-size: 12.5px; font-weight: 500; color: #6B7E94;
-  cursor: pointer; transition: all 0.12s;
+.home-footer {
+  text-align: center; margin-top: 8px;
+  font-size: 11px; color: rgba(13,27,42,0.3);
+  text-transform: uppercase; letter-spacing: 0.07em;
 }
-.chip:hover { border-color: rgba(212,169,106,0.5); color: var(--navy); background: white; }
-.chip.selected { border-color: var(--gold-2); background: rgba(212,169,106,0.08); color: var(--navy); font-weight: 600; }
-.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.chip[data-u="normal"] .chip-dot { background: #5B9A6A; }
-.chip[data-u="soon"] .chip-dot { background: #D4A030; }
-.chip[data-u="urgent"] .chip-dot { background: #C04040; }
 
-.submit-btn {
-  width: 100%; padding: 15px;
-  background: linear-gradient(135deg, #0D1B2A, #1E3148);
-  color: var(--gold); font-family: inherit; font-size: 13.5px; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  border: 1px solid rgba(232,201,154,0.14); border-radius: 10px; cursor: pointer;
-  transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px;
+/* Manager card */
+.portal-card.manager { background: var(--navy); border-color: rgba(232,201,154,0.14); }
+.portal-card.manager .portal-card-title { color: var(--gold); }
+.portal-card.manager .portal-card-desc { color: rgba(232,201,154,0.45); }
+.portal-card.manager .portal-card-chev { background: rgba(232,201,154,0.08); }
+
+/* ============================================================
+   SUB PORTAL PAGE
+   ============================================================ */
+#subportal {
+  background: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
-.submit-btn:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(13,27,42,0.3); transform: translateY(-1px); }
-.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.submit-btn.pur-btn { background: linear-gradient(135deg, #122850, #2A4F82); color: #A8C8F0; border-color: rgba(168,200,240,0.14); }
-
-.error-banner { display: none; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 10px 14px; font-size: 13px; color: var(--error-c); font-weight: 500; }
-
-@keyframes spin { to { transform: rotate(360deg); } }
-.spinner { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(232,201,154,0.25); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; }
-
-/* success */
-.success-screen { display: none; flex-direction: column; align-items: center; text-align: center; padding: 32px 24px 28px; gap: 10px; }
-.success-icon { width: 58px; height: 58px; border-radius: 50%; background: #EBF7F2; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(45,122,95,0.15); }
-.success-icon.pur { background: #EBF1FA; border-color: rgba(58,107,168,0.15); }
-.success-title { font-size: 20px; font-weight: 800; color: var(--navy); }
-.success-sub { font-size: 13px; color: #6B7E94; max-width: 280px; line-height: 1.55; }
-.receipt { width: 100%; background: #F9F8F6; border: 1px solid #D8DFE8; border-radius: 11px; overflow: hidden; margin: 8px 0; }
-.receipt-hdr { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F0EDE7; border-bottom: 1px solid #D8DFE8; }
-.receipt-lbl { font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: 0.06em; text-transform: uppercase; }
-.receipt-time { font-size: 11px; color: #6B7E94; }
-.receipt-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; gap: 12px; border-bottom: 1px solid #D8DFE8; }
-.receipt-row:last-child { border-bottom: none; }
-.rk { font-size: 11.5px; color: #6B7E94; font-weight: 500; }
-.rv { font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: right; }
-.new-req-btn { background: white; color: #6B7E94; font-family: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid #D8DFE8; border-radius: 10px; padding: 11px 24px; cursor: pointer; transition: border-color 0.15s, color 0.15s; width: 100%; }
-.new-req-btn:hover { border-color: var(--gold-2); color: var(--navy); }
-
-/* ── PURCHASE FORM page ── */
-#purchaseform {
-  background: #ECEAE5;
-  color: var(--navy);
+.sub-hero {
+  background: linear-gradient(180deg, #060D16 0%, var(--navy) 100%);
+  padding: 24px 20px 28px;
+  text-align: center;
+  position: relative;
 }
-#purchaseform .page-inner { max-width: 480px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
-
-/* ── DASHBOARD PAGE ── */
-#dashboard {
-  background: #ECEAE5;
-  color: var(--navy);
+.sub-hero::after {
+  content:''; position:absolute;inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,201,154,0.08) 0%, transparent 60%);
+  pointer-events:none;
 }
-#dashboard .page-inner { max-width: 540px; margin: 0 auto; padding: 20px 14px 72px; width: 100%; }
+.sub-back-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  background: rgba(232,201,154,0.08);
+  border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 6px 12px 6px 9px;
+  color: rgba(232,201,154,0.55);
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.sub-back-btn:hover { color: rgba(232,201,154,0.85); border-color: rgba(232,201,154,0.28); }
+.sub-view-history-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 12px;
+  color: var(--text); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.sub-view-history-btn::before {
+  content:''; width:7px; height:7px; border-radius:50%;
+  background: var(--success); display:inline-block;
+}
+.sub-view-history-btn:hover { border-color: var(--navy); }
 
-.dash-topbar {
-  background: var(--navy); padding: 14px 20px;
+.sub-hero-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(232,201,154,0.1);
+  border: 1px solid rgba(232,201,154,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px; position: relative; z-index: 1;
+}
+.sub-hero-title { font-size: 20px; font-weight: 700; color: var(--gold); position: relative; z-index: 1; }
+.sub-hero-sub { font-size: 13px; color: rgba(232,201,154,0.5); margin-top: 4px; position: relative; z-index: 1; }
+
+.sub-body { padding: 24px 16px 48px; max-width: 560px; margin: 0 auto; }
+
+/* Selection cards on sub portal home */
+.sub-choice-card {
+  background: white; border-radius: 16px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 2px 12px rgba(13,27,42,0.07);
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; cursor: pointer; margin-bottom: 12px;
+  position: relative; overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.sub-choice-card::before {
+  content:''; position:absolute; left:0;top:0;bottom:0; width:4px;
+}
+.sub-choice-card.supply::before { background: var(--gold-2); }
+.sub-choice-card.purchase::before { background: var(--blue); }
+.sub-choice-card:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(13,27,42,0.12); }
+.sub-choice-icon {
+  width: 48px; height: 48px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sub-choice-card.supply .sub-choice-icon { background: var(--navy); }
+.sub-choice-card.purchase .sub-choice-icon { background: var(--blue); }
+.sub-choice-info { flex: 1; }
+.sub-choice-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.sub-choice-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.sub-choice-chev {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.sub-choice-card.supply .sub-choice-chev { background: rgba(232,201,154,0.15); }
+.sub-choice-card.purchase .sub-choice-chev { background: var(--blue-bg); }
+
+/* ============================================================
+   FORM PAGES (supply + purchase)
+   ============================================================ */
+#supplyform, #purchaseform {
+  background: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  min-height: 100vh;
+}
+
+.form-topbar {
   display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid rgba(232,201,154,0.08);
+  padding: 14px 16px;
 }
-.dash-title { font-size: 15px; font-weight: 700; color: var(--gold); }
-.dash-actions { display: flex; gap: 8px; }
-.icon-btn {
-  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.12);
-  border-radius: 8px; color: rgba(232,201,154,0.5); cursor: pointer;
-  font-family: inherit; font-size: 11px; font-weight: 600; padding: 6px 10px;
-  display: flex; align-items: center; gap: 5px; transition: all 0.15s;
+.form-back-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: none; cursor: pointer; font-family: inherit;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  padding: 6px 0;
 }
-.icon-btn:hover { background: rgba(232,201,154,0.14); color: var(--gold); border-color: rgba(232,201,154,0.25); }
+.form-back-btn:hover { color: var(--text); }
 
-.tab-row { display: flex; gap: 6px; margin: 16px 0 12px; }
-.tab-btn {
-  flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid #D8DFE8;
-  background: white; font-family: inherit; font-size: 12px; font-weight: 600; color: #6B7E94;
-  cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+.form-view-history {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 11.5px; font-weight: 600; color: var(--text);
+  cursor: pointer; font-family: inherit;
 }
-.tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
-.tab-count { background: rgba(13,27,42,0.08); color: #6B7E94; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
-.tab-btn.active .tab-count { background: rgba(232,201,154,0.15); color: var(--gold); }
-
-.requests-list { display: flex; flex-direction: column; gap: 10px; }
-.req-card { background: white; border-radius: 12px; border: 1.5px solid #D8DFE8; overflow: hidden; box-shadow: 0 1px 4px rgba(13,27,42,0.05); }
-.req-card-top { padding: 14px 16px 10px; }
-.req-card-row1 { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.req-name { font-size: 14px; font-weight: 700; color: var(--navy); }
-.req-time { font-size: 11px; color: #6B7E94; white-space: nowrap; }
-.req-items { font-size: 13px; color: var(--navy); margin-bottom: 6px; }
-.req-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
-.badge.unit { background: rgba(13,27,42,0.07); color: var(--navy); }
-.badge.urgency-normal { background: rgba(91,154,106,0.12); color: #3A7A4A; }
-.badge.urgency-soon { background: rgba(212,160,48,0.12); color: #8A6010; }
-.badge.urgency-urgent { background: rgba(192,64,64,0.12); color: #A03030; }
-.badge.status-pending { background: rgba(212,160,48,0.1); color: #8A6010; }
-.badge.status-done { background: rgba(45,122,95,0.12); color: #2D7A5F; }
-.badge.type-supply { background: rgba(212,169,106,0.12); color: #8A6010; }
-.badge.type-purchase { background: rgba(58,107,168,0.12); color: #2A5090; }
-.req-extra { font-size: 12px; color: #6B7E94; margin-top: 6px; }
-.req-card-actions { border-top: 1px solid #E8ECF0; padding: 10px 16px; display: flex; gap: 8px; }
-.action-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid #D8DFE8; background: white; font-family: inherit; font-size: 11.5px; font-weight: 600; color: #6B7E94; cursor: pointer; transition: all 0.15s; }
-.action-btn.complete-btn { border-color: rgba(45,122,95,0.3); color: #2D7A5F; }
-.action-btn.complete-btn:hover { background: #EBF7F2; border-color: #2D7A5F; }
-.action-btn.delete-btn:hover { background: #FEF2F2; border-color: #FECACA; color: var(--error-c); }
-.empty-state { text-align: center; padding: 48px 24px; color: #6B7E94; font-size: 13px; }
-.empty-icon { font-size: 32px; margin-bottom: 10px; }
-.loading-state { text-align: center; padding: 32px; color: #6B7E94; font-size: 13px; }
-
-/* footer */
-footer { margin-top: 48px; font-size: 11.5px; color: rgba(232,201,154,0.2); text-align: center; letter-spacing: 0.06em; line-height: 1.8; padding-bottom: 16px; }
-#subform footer, #purchaseform footer, #dashboard footer { color: rgba(13,27,42,0.2); }
-
-@media (max-width: 599px) {
-  #home { padding: 36px 16px 48px; }
-  .hero { margin-bottom: 40px; }
-  .cards { gap: 12px; }
-  .portal-card { padding: 18px 16px; }
-  .btn { min-height: 52px; }
-  input, textarea { font-size: 16px !important; }
-  .tab-row { gap: 4px; }
-  .tab-btn { font-size: 11px; padding: 8px 4px; }
+.form-view-history::before {
+  content:''; width:7px; height:7px; border-radius:50%;
+  background: var(--success); display:inline-block;
 }
+
+.form-header {
+  margin: 0 16px 20px;
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(13,27,42,0.2);
+}
+.form-header-inner {
+  padding: 20px 20px 22px;
+  display: flex; align-items: center; gap: 14px;
+}
+.form-header.supply .form-header-inner { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%); }
+.form-header.purchase .form-header-inner { background: linear-gradient(135deg, var(--blue-2) 0%, #1E3D6A 100%); }
+
+.form-header-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.form-header-title { font-size: 18px; font-weight: 700; color: var(--gold); }
+.form-header.purchase .form-header-title { color: white; }
+.form-header-sub { font-size: 12.5px; margin-top: 2px; }
+.form-header.supply .form-header-sub { color: rgba(232,201,154,0.5); }
+.form-header.purchase .form-header-sub { color: rgba(255,255,255,0.5); }
+
+.form-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(13,27,42,0.07);
+  margin: 0 16px 16px;
+  overflow: hidden;
+}
+.form-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.form-section-label::before {
+  content:''; width:3px; height:12px; border-radius:2px;
+  background: var(--gold-2); flex-shrink:0; opacity:0.8;
+}
+.form-section-label.blue::before { background: var(--blue); }
+
+.form-fields { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+
+.f-field { display: flex; flex-direction: column; gap: 6px; }
+.f-label {
+  font-size: 11.5px; font-weight: 700; color: var(--text);
+  letter-spacing: 0.04em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+}
+.f-opt { font-weight: 400; color: var(--muted); font-size: 11px; text-transform: none; letter-spacing: 0; }
+.f-req { color: var(--gold-2); }
+
+.f-input, .f-textarea {
+  font-family: inherit; font-size: 15px; color: var(--text);
+  background: #FAFAF8; border: 1.5px solid #E2E8F0;
+  border-radius: 10px; padding: 12px 15px; width: 100%;
+  -webkit-appearance: none; appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.f-input::placeholder, .f-textarea::placeholder { color: var(--muted); }
+.f-input:focus, .f-textarea:focus {
+  outline: none; border-color: var(--gold-2);
+  box-shadow: 0 0 0 3px rgba(212,169,106,0.14); background: white;
+}
+.f-textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+/* iOS zoom fix */
+@media (max-width:599px) {
+  .f-input, .f-textarea { font-size: 16px !important; }
+}
+
+.f-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Quantity stepper */
+.qty-wrap { display: flex; align-items: center; gap: 0; border: 1.5px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #FAFAF8; }
+.qty-btn {
+  width: 44px; height: 48px; border: none; background: none; cursor: pointer;
+  font-size: 20px; font-weight: 300; color: var(--muted); font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.1s, color 0.1s; flex-shrink: 0;
+}
+.qty-btn:hover { background: rgba(13,27,42,0.05); color: var(--text); }
+.qty-display {
+  flex: 1; text-align: center; font-size: 16px; font-weight: 600; color: var(--text);
+  border: none; outline: none; background: none; padding: 0;
+}
+
+/* Urgency selector */
+.urgency-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.urgency-chip {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 24px;
+  border: 1.5px solid var(--border);
+  background: white; cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  transition: all 0.15s;
+}
+.urgency-chip.active.no-rush { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 700; }
+.urgency-chip.active.soon { border-color: #C8900A; background: #FDF3E3; color: #A07020; font-weight: 700; }
+.urgency-chip.active.urgent { border-color: var(--error); background: #FDEAEA; color: var(--error); font-weight: 700; }
+.urgency-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.urgency-dot.green { background: var(--success); }
+.urgency-dot.yellow { background: #C8900A; }
+.urgency-dot.red { background: var(--error); }
+
+/* Submit button */
+.submit-btn {
+  width: 100%; padding: 16px; margin: 0 16px 32px;
+  width: calc(100% - 32px);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+  color: var(--gold); font-family: inherit; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid rgba(232,201,154,0.15); border-radius: 10px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 4px 20px rgba(13,27,42,0.25);
+  transition: transform 0.1s, box-shadow 0.15s;
+}
+.submit-btn.blue-btn { background: linear-gradient(135deg, var(--blue-2) 0%, #1E3D6A 100%); color: white; border-color: rgba(255,255,255,0.1); }
+.submit-btn:hover { box-shadow: 0 6px 28px rgba(13,27,42,0.3); }
+.submit-btn:active { transform: scale(0.985); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Error banner */
+.error-banner {
+  display: none; margin: 0 16px 12px;
+  background: #FFF0F0; border: 1px solid #F5BABA;
+  border-radius: 8px; padding: 11px 14px;
+  font-size: 13px; color: var(--error);
+}
+
+/* Success screen */
+.success-screen {
+  display: none; flex-direction: column; align-items: center;
+  text-align: center; gap: 18px; padding: 40px 24px 48px;
+}
+.success-icon {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--success-bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.success-title { font-size: 20px; font-weight: 700; color: var(--success); }
+.success-sub { font-size: 13px; color: var(--muted); margin-top: -8px; }
+.success-receipt {
+  width: 100%; background: #F5F2ED; border: 1px solid var(--border);
+  border-radius: 11px; overflow: hidden; text-align: left;
+}
+.receipt-hdr {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+  padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+}
+.receipt-hdr-title { color: var(--gold); font-size: 12px; font-weight: 600; }
+.receipt-hdr-time { color: rgba(232,201,154,0.5); font-size: 11px; }
+.receipt-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--border);
+}
+.receipt-row:last-child { border-bottom: none; }
+.receipt-key { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.receipt-val { font-size: 13px; font-weight: 500; color: var(--text); text-align: right; }
+.another-btn {
+  font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text);
+  background: none; border: 1.5px solid var(--border); border-radius: 9px;
+  padding: 12px 28px; cursor: pointer; width: 100%; transition: border-color 0.15s;
+}
+.another-btn:hover { border-color: var(--gold-2); }
+
+/* ============================================================
+   DASHBOARD PAGE
+   ============================================================ */
+#dashboard {
+  background: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D1B2A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dash-header {
+  background: linear-gradient(180deg, #060D16 0%, var(--navy) 100%);
+  position: relative;
+  border-bottom: 1px solid rgba(232,201,154,0.1);
+  padding-bottom: 24px;
+}
+.dash-header::after {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,201,154,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.dash-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; position: relative; z-index: 1;
+}
+.dash-home-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 6px 13px 6px 10px;
+  color: rgba(232,201,154,0.55); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.dash-home-btn:hover { color: rgba(232,201,154,0.85); border-color: rgba(232,201,154,0.28); }
+.dash-action-btns { display: flex; gap: 8px; }
+.dash-action-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 6px 12px;
+  color: rgba(232,201,154,0.5); font-size: 11px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.dash-action-btn:hover { background: rgba(232,201,154,0.14); color: rgba(232,201,154,0.8); }
+.dash-action-btn.muted { color: rgba(232,201,154,0.25); }
+
+.dash-title-area {
+  text-align: center; padding: 4px 20px 0; position: relative; z-index: 1;
+}
+.dash-company {
+  font-size: 22px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  background: linear-gradient(135deg, #F5E0B8 0%, #E8C99A 40%, #C9A05A 70%, #E8C99A 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(232,201,154,0.3));
+}
+.dash-system { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232,201,154,0.4); margin-top: 4px; }
+.dash-entries-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(232,201,154,0.07); border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; padding: 5px 13px; margin-top: 12px; cursor: pointer;
+}
+.dash-entries-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); opacity: 0.7; animation: pulse-dot 2s ease-in-out infinite; }
+.dash-entries-text { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(232,201,154,0.55); }
+
+.dash-body { max-width: 640px; margin: 0 auto; padding: 20px 14px 60px; }
+
+/* Stats strip */
+.stats-strip {
+  background: var(--navy); border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 14px;
+  display: flex; gap: 0; overflow: hidden; position: relative;
+}
+.stats-strip::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 80% 0%, rgba(232,201,154,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+.stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
+.stat-item + .stat-item::before {
+  content:''; position:absolute; left:0; top:10%; bottom:10%;
+  width:1px; background: rgba(232,201,154,0.14);
+}
+.stat-num { font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1; letter-spacing: -0.02em; }
+.stat-num.zero { color: rgba(232,201,154,0.28); }
+.stat-label { font-size: 10px; font-weight: 600; color: rgba(232,201,154,0.5); text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
+.stat-sub { font-size: 10px; color: rgba(232,201,154,0.28); text-align: center; }
+
+/* Dashboard cards */
+.dash-card { background: white; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(13,27,42,0.07); overflow: hidden; margin-bottom: 14px; }
+
+.pend-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+.pend-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.pend-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.pend-badge {
+  background: var(--navy); color: white;
+  font-size: 11px; font-weight: 800; border-radius: 20px;
+  padding: 2px 9px; min-width: 22px; text-align: center;
+}
+.pend-badge.zero { background: var(--border); color: var(--muted); }
+.pend-sub { font-size: 12px; color: var(--muted); }
+
+/* Purchase header */
+.pur-header {
+  padding: 18px 20px 14px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-2) 100%);
+  border-radius: 14px 14px 0 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.pur-header-left { display: flex; align-items: center; gap: 8px; }
+.pur-title { font-size: 15px; font-weight: 700; color: white; }
+.pur-badge { background: rgba(255,255,255,0.22); color: white; font-size: 11px; font-weight: 800; border-radius: 20px; padding: 2px 9px; }
+.pur-badge.zero { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+.pur-export-btn { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.25); border-radius: 7px; padding: 6px 12px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; letter-spacing: 0.03em; transition: background 0.15s; }
+.pur-export-btn:hover { background: rgba(255,255,255,0.25); }
+.pur-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 3px; }
+
+.filter-row { display: flex; gap: 6px; padding: 10px 16px 2px; }
+.filter-chip { padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: none; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.filter-chip.active { background: var(--blue); border-color: var(--blue); color: white; }
+
+/* Request cards */
+.req-list { padding: 12px 14px 6px; }
+.req-card {
+  background: #F9F8F6; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; margin-bottom: 10px; cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.req-card:hover { border-color: #BEC8D4; box-shadow: 0 2px 10px rgba(13,27,42,0.07); }
+.req-card:last-child { margin-bottom: 2px; }
+.req-card.overdue { border-left: 3px solid #C45C3A; }
+
+.req-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.req-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.req-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.req-time.stale { color: #C45C3A; font-weight: 600; }
+.req-urgency { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 20px; white-space: nowrap; text-transform: uppercase; flex-shrink: 0; }
+.req-urgency.no-rush { background: var(--success-bg); color: var(--success); }
+.req-urgency.soon { background: #FDF3E3; color: #A07020; }
+.req-urgency.urgent { background: #FDEAEA; color: var(--error); }
+.req-items { font-size: 13px; color: var(--text); margin-bottom: 5px; line-height: 1.5; }
+.req-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: flex; flex-direction: column; gap: 2px; }
+.req-fulfill-btn {
+  width: 100%; background: none; border: 1.5px solid var(--border);
+  color: var(--success); font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+  padding: 9px; border-radius: 7px; cursor: pointer; text-transform: uppercase;
+  font-family: inherit; transition: background 0.15s, border-color 0.15s;
+}
+.req-fulfill-btn:hover { background: var(--success-bg); border-color: var(--success); }
+
+/* Purchase request cards */
+.pur-card {
+  background: #F4F8FE; border: 1px solid #BDD0EC; border-radius: 10px;
+  padding: 14px; margin-bottom: 10px;
+}
+.pur-card:last-child { margin-bottom: 2px; }
+.pur-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.pur-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.pur-urgency { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 20px; white-space: nowrap; text-transform: uppercase; flex-shrink: 0; }
+.pur-urgency.normal { background: var(--blue-bg); color: var(--blue); }
+.pur-urgency.soon { background: #FDF3E3; color: #A07020; }
+.pur-urgency.urgent { background: #FDEAEA; color: var(--error); }
+.pur-item-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.pur-qty { font-size: 12px; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
+.pur-meta-info { font-size: 11px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+.pur-actions { display: flex; gap: 8px; }
+.pur-order-btn {
+  flex: 1; background: var(--blue); color: white; border: none;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+  padding: 9px; border-radius: 7px; cursor: pointer; text-transform: uppercase;
+  font-family: inherit; transition: background 0.15s;
+}
+.pur-order-btn:hover { background: var(--blue-2); }
+.pur-dismiss-btn {
+  background: none; border: 1.5px solid #BDD0EC; color: var(--muted);
+  font-size: 12px; font-weight: 600; padding: 9px 14px; border-radius: 7px;
+  cursor: pointer; font-family: inherit; transition: border-color 0.15s;
+}
+.pur-dismiss-btn:hover { border-color: #BEC8D4; color: var(--error); }
+
+/* Empty states */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 20px 28px; gap: 8px; text-align: center;
+}
+.empty-text { font-size: 14px; font-weight: 600; color: var(--muted); }
+.empty-sub { font-size: 12px; color: var(--border); }
+
+/* View tabs */
+.view-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 18px; }
+.view-tab {
+  background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 600;
+  color: var(--muted); padding: 12px 14px 10px; cursor: pointer;
+  border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s; white-space: nowrap;
+}
+.view-tab.active { color: var(--text); border-bottom-color: var(--gold-2); }
+
+/* Room selector */
+.room-select-label {
+  font-size: 10.5px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 16px 20px 11px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.room-select-label::before { content:''; width:3px; height:12px; background: var(--gold-2); border-radius:2px; opacity:0.7; }
+.room-select-note { font-size: 13px; color: var(--muted); padding: 10px 20px 14px; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.room-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 15px 22px; background: none; border: none;
+  border-bottom: 1px solid var(--border); font-family: inherit;
+  font-size: 14.5px; font-weight: 500; color: var(--text); cursor: pointer;
+  text-align: left; transition: background 0.12s;
+}
+.room-btn:last-child { border-bottom: none; }
+.room-btn:hover { background: #F8F5EF; }
+.room-btn:hover .room-btn-label { color: var(--gold-2); }
+.room-btn-label { display: flex; align-items: center; gap: 10px; transition: color 0.12s; }
+.room-icon { width: 16px; height: 16px; color: rgba(13,27,42,0.3); }
+.room-chev { color: rgba(13,27,42,0.18); font-size: 18px; line-height: 1; }
+
+/* Log form card */
+.log-form-banner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+  border-radius: 11px; padding: 15px 14px 13px; gap: 10px;
+  border: 1px solid rgba(232,201,154,0.14); text-align: center; margin-bottom: 16px;
+}
+.log-form-room-name { color: var(--gold); font-size: 15px; font-weight: 700; }
+.log-form-change-btn {
+  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 20px; font-family: inherit; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: rgba(232,201,154,0.5);
+  cursor: pointer; padding: 5px 14px 5px 10px; display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.15s;
+}
+.log-form-change-btn:hover { color: rgba(232,201,154,0.85); border-color: rgba(232,201,154,0.28); }
+
+/* Search */
+.search-wrap {
+  display: flex; align-items: center; gap: 10px;
+  background: white; border-radius: 10px; border: 1.5px solid var(--border);
+  padding: 10px 14px; margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(13,27,42,0.06);
+}
+.search-wrap:focus-within { border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(212,169,106,0.12); }
+.search-icon { color: var(--muted); flex-shrink: 0; }
+.search-input { border: none; background: none; font-family: inherit; font-size: 14px; color: var(--text); flex: 1; padding: 0 0 0 4px; outline: none; }
+.search-input::placeholder { color: var(--muted); }
+
+/* Export bar */
+.export-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--navy); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; gap: 12px;
+}
+.export-bar-text { font-size: 13px; color: rgba(232,201,154,0.7); }
+.export-bar-text strong { color: var(--gold); font-size: 14px; display: block; }
+.export-btn {
+  background: var(--gold-2); color: var(--navy); font-family: inherit;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.03em;
+  border: none; border-radius: 7px; padding: 9px 14px; cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.export-btn:hover { background: var(--gold); }
+
+/* History */
+.history-pill {
+  display: flex; align-items: center; justify-content: space-between;
+  background: white; border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 12px; cursor: pointer;
+  transition: border-color 0.15s;
+}
+.history-pill:hover { border-color: #BEC8D4; }
+.history-pill-left { display: flex; align-items: center; gap: 8px; }
+.history-pill-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.history-pill-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.history-pill-chev { font-size: 18px; color: var(--muted); }
+.history-panel { display: none; margin-bottom: 12px; }
+.history-panel.open { display: block; }
+.history-day-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; padding: 0 2px; }
+.history-entry { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; }
+.history-entry-top { display: flex; justify-content: space-between; margin-bottom: 3px; }
+.history-entry-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.history-entry-time { font-size: 11px; color: var(--muted); }
+.history-entry-items { font-size: 12px; color: var(--text); margin-bottom: 2px; }
+.history-entry-meta { font-size: 11px; color: var(--muted); }
+
+/* Fulfill confirm */
+.fulfill-confirm {
+  display: none; flex-direction: column; gap: 8px;
+  background: var(--success-bg); border: 1.5px solid #A8D8C0;
+  border-radius: 8px; padding: 12px 14px; margin-top: 8px;
+}
+.fulfill-confirm.open { display: flex; }
+.fulfill-label { font-size: 11px; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.05em; }
+.fulfill-row { display: flex; gap: 8px; }
+.fulfill-who-input { flex: 1; font-family: inherit; font-size: 13px; border: 1.5px solid #A8D8C0; border-radius: 7px; padding: 8px 10px; background: white; color: var(--text); outline: none; }
+.fulfill-who-input:focus { border-color: var(--success); }
+.fulfill-confirm-btn { background: var(--success); color: white; font-family: inherit; font-size: 12px; font-weight: 700; border: none; border-radius: 7px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.fulfill-confirm-btn:hover { background: #256850; }
+
+/* Fulfilled/ordered history toggles */
+.section-toggle {
+  width: 100%; background: none; border: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; cursor: pointer; font-family: inherit;
+  border-top: 1px solid var(--border);
+}
+.section-toggle-left { display: flex; align-items: center; gap: 8px; }
+.section-toggle-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.section-count-chip { font-size: 11px; font-weight: 700; border-radius: 20px; padding: 2px 8px; }
+.section-count-chip.green { background: var(--success-bg); color: var(--success); }
+.section-count-chip.blue { background: var(--blue-bg); color: var(--blue); }
+.section-chev { font-size: 16px; color: var(--border); transition: transform 0.2s; }
+.section-chev.open { transform: rotate(90deg); }
+.section-list { display: none; padding: 0 14px 10px; }
+.section-list.open { display: block; }
+
+/* Spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(232,201,154,0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px; }
+
+/* ============================================================
+   PASSWORD MODAL
+   ============================================================ */
+.overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(6,13,22,0.88);
+  backdrop-filter: blur(14px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.overlay.open { display: flex; }
+
+.modal {
+  background: linear-gradient(165deg, #172030 0%, #0E1A28 60%, #0A1420 100%);
+  border: 1px solid rgba(232,201,154,0.14);
+  border-radius: 24px; padding: 36px 28px 32px;
+  width: 100%; max-width: 380px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(232,201,154,0.08);
+  animation: modal-in 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modal-in { from { opacity:0; transform:scale(0.92) translateY(10px); } }
+
+.modal-lock {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: rgba(232,201,154,0.08); border: 1px solid rgba(232,201,154,0.14);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.modal-title { font-size: 22px; font-weight: 700; color: white; margin-bottom: 8px; }
+.modal-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 28px; line-height: 1.4; }
+
+.pw-input-wrap {
+  position: relative; margin-bottom: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(232,201,154,0.25);
+  border-radius: 12px; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.pw-input-wrap:focus-within { border-color: rgba(232,201,154,0.6); }
+.pw-input-wrap.shake { animation: shake 0.35s ease; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+#pwInput {
+  font-family: inherit; font-size: 18px; letter-spacing: 0.08em;
+  color: white; background: transparent; border: none; outline: none;
+  width: 100%; padding: 16px 52px 16px 20px; text-align: center;
+  -webkit-appearance: none;
+}
+#pwInput::placeholder { color: rgba(255,255,255,0.2); letter-spacing: 0.04em; font-size: 15px; }
+.pw-toggle {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: rgba(232,201,154,0.4);
+  padding: 4px; display: flex; align-items: center; justify-content: center;
+  transition: color 0.15s;
+}
+.pw-toggle:hover { color: rgba(232,201,154,0.75); }
+
+.pw-error { font-size: 13px; color: #E57373; margin-bottom: 16px; min-height: 18px; }
+
+.modal-enter-btn {
+  width: 100%; padding: 15px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold-3) 100%);
+  color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 700;
+  letter-spacing: 0.03em; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 20px rgba(212,169,106,0.3);
+  transition: transform 0.1s, box-shadow 0.15s; margin-bottom: 10px;
+}
+.modal-enter-btn:hover { box-shadow: 0 6px 28px rgba(212,169,106,0.4); }
+.modal-enter-btn:active { transform: scale(0.98); }
+
+.modal-cancel-btn {
+  width: 100%; padding: 13px; border-radius: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4); font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.modal-cancel-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); }
+
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
 </style>
 </head>
 <body>
 
-<div class="topbar"></div>
-
-<!-- ═══════════════ HOME PAGE ═══════════════ -->
-<div class="page active" id="home">
-  <div class="hero">
-    <div class="logo-mark">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(232,201,154,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        <polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-    </div>
-    <div class="wordmark">Rice Pegher</div>
-    <div class="wordmark-sub">Construction LLC</div>
-    <div class="hero-rule"></div>
-    <div class="hero-tagline">Internal supply &amp; purchase request system.</div>
-  </div>
-
-  <div class="cards">
-    <div class="portal-card sub">
-      <div class="card-top">
-        <div class="card-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-          </svg>
-        </div>
-        <div class="card-text">
-          <div class="card-title">Subcontractor / Crew</div>
-          <div class="card-desc">Need supplies? Submit a request and your manager gets notified right away.</div>
-        </div>
-      </div>
-      <div class="card-badge"><div class="live-dot"></div> Open to all crew</div>
-      <button class="btn btn-sub" onclick="goTo('subform')">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        Request Supplies
-      </button>
-    </div>
-
-    <div class="portal-card manager">
-      <div class="card-top">
-        <div class="card-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-          </svg>
-        </div>
-        <div class="card-text">
-          <div class="card-title">Manager / Lead Contractor</div>
-          <div class="card-desc">Review all crew requests, mark orders complete, manage the queue.</div>
-        </div>
-      </div>
-      <div class="card-badge">
-        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        Password protected
-      </div>
-      <button class="btn btn-manager" onclick="openModal()" id="managerBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        Manager Access
-      </button>
-    </div>
-  </div>
-
-  <footer>Rice Pegher Construction LLC<br>Supply &amp; Purchase Management<br>
-    <span style="color:rgba(232,201,154,0.12);font-size:10px">v2.0 · Dec 2026</span>
-  </footer>
-</div>
-
-<!-- ═══════════════ SUPPLY FORM PAGE ═══════════════ -->
-<div class="page" id="subform">
-  <div class="form-topbar">
-    <button class="back-link" onclick="goTo('home')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      Home
-    </button>
-    <div style="flex:1;text-align:center">
-      <div class="topbar-title">Supply Request</div>
-      <div class="topbar-sub">Rice Pegher Construction</div>
-    </div>
-    <div style="width:60px"></div>
-  </div>
-
-  <div class="page-inner">
-    <div class="form-card">
-      <div class="form-card-hdr">
-        <div class="form-card-title">Supply Request</div>
-        <div class="form-card-sub">Your manager will be notified immediately</div>
-      </div>
-      <div class="form-body" id="supplyBody">
-        <div class="error-banner" id="supplyErr"></div>
-        <div class="section-label">About You</div>
-        <div class="field"><label for="sName">Your Name <span style="color:var(--gold-3)">*</span></label><input type="text" id="sName" placeholder="First and last name" autocomplete="name"></div>
-        <div class="field"><label for="sPhone">Phone <span class="opt">(optional)</span></label><input type="tel" id="sPhone" placeholder="In case we need to reach you"></div>
-        <div class="divider"></div>
-        <div class="section-label">What You Need</div>
-        <div class="field"><label for="sItems">Item(s) <span style="color:var(--gold-3)">*</span></label><textarea id="sItems" placeholder="e.g. 4-inch screws, DeWalt drill, 5/8 drywall"></textarea></div>
-        <div class="two-col">
-          <div class="field"><label for="sQty">Quantity <span style="color:var(--gold-3)">*</span></label>
-            <div class="qty-stepper"><button type="button" class="qty-btn" onclick="adj('sQty',-1)">−</button><input type="number" id="sQty" value="1" min="1"><button type="button" class="qty-btn" onclick="adj('sQty',1)">+</button></div>
-          </div>
-          <div class="field"><label for="sUnit">Unit / Location <span style="color:var(--gold-3)">*</span></label><input type="text" id="sUnit" placeholder="e.g. Unit 204B"></div>
-        </div>
-        <div class="divider"></div>
-        <div class="section-label">How Soon?</div>
-        <div class="chip-group" id="sUrgencyGrp">
-          <button class="chip selected" data-u="normal" onclick="selU('s',this)"><div class="chip-dot"></div>No rush</button>
-          <button class="chip" data-u="soon" onclick="selU('s',this)"><div class="chip-dot"></div>Need it soon</button>
-          <button class="chip" data-u="urgent" onclick="selU('s',this)"><div class="chip-dot"></div>Urgent</button>
-        </div>
-        <div class="field"><label for="sNotes">Notes <span class="opt">(optional)</span></label><input type="text" id="sNotes" placeholder="Anything else?"></div>
-        <button class="submit-btn" id="sSubmit" onclick="submitSupply()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Send Request
-        </button>
-      </div>
-      <div class="success-screen" id="supplySuccess">
-        <div class="success-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D7A5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <div class="success-title">Request Sent!</div>
-        <div class="success-sub">Your manager has been notified.</div>
-        <div class="receipt">
-          <div class="receipt-hdr"><span class="receipt-lbl">Supply Request</span><span class="receipt-time" id="sRecTime"></span></div>
-          <div class="receipt-row"><span class="rk">From</span><span class="rv" id="sRecName"></span></div>
-          <div class="receipt-row"><span class="rk">Items</span><span class="rv" id="sRecItems"></span></div>
-          <div class="receipt-row"><span class="rk">Unit</span><span class="rv" id="sRecUnit"></span></div>
-          <div class="receipt-row"><span class="rk">Urgency</span><span class="rv" id="sRecUrg"></span></div>
-        </div>
-        <button class="new-req-btn" onclick="resetSupply()">Submit another</button>
-        <button class="new-req-btn" onclick="goTo('home')" style="margin-top:4px">Back to home</button>
-      </div>
-    </div>
-    <footer>Rice Pegher Construction LLC</footer>
-  </div>
-</div>
-
-<!-- ═══════════════ PURCHASE FORM PAGE ═══════════════ -->
-<div class="page" id="purchaseform">
-  <div class="form-topbar" style="background:linear-gradient(135deg,#122850,#2A4F82)">
-    <button class="back-link" onclick="goTo('home')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      Home
-    </button>
-    <div style="flex:1;text-align:center">
-      <div class="topbar-title" style="color:#A8C8F0">Purchase Request</div>
-      <div class="topbar-sub">Rice Pegher Construction</div>
-    </div>
-    <div style="width:60px"></div>
-  </div>
-
-  <div class="page-inner">
-    <div class="form-card">
-      <div class="form-card-hdr purchase-hdr">
-        <div class="form-card-title">Purchase Request</div>
-        <div class="form-card-sub">Manager will review and approve</div>
-      </div>
-      <div class="form-body" id="purchaseBody">
-        <div class="error-banner" id="purchaseErr"></div>
-        <div class="section-label">About You</div>
-        <div class="field"><label for="pName">Your Name <span style="color:var(--gold-3)">*</span></label><input type="text" id="pName" placeholder="First and last name" autocomplete="name"></div>
-        <div class="field"><label for="pPhone">Phone <span class="opt">(optional)</span></label><input type="tel" id="pPhone" placeholder="In case we need to reach you"></div>
-        <div class="divider"></div>
-        <div class="section-label">What Needs to Be Purchased</div>
-        <div class="field"><label for="pItem">Item / Material <span style="color:var(--gold-3)">*</span></label><input type="text" id="pItem" placeholder="e.g. 2×4 lumber, PVC fittings"></div>
-        <div class="two-col">
-          <div class="field"><label for="pQty">Quantity <span style="color:var(--gold-3)">*</span></label>
-            <div class="qty-stepper"><button type="button" class="qty-btn" onclick="adj('pQty',-1)">−</button><input type="number" id="pQty" value="1" min="1"><button type="button" class="qty-btn" onclick="adj('pQty',1)">+</button></div>
-          </div>
-          <div class="field"><label for="pUnit">Unit / Location <span style="color:var(--gold-3)">*</span></label><input type="text" id="pUnit" placeholder="e.g. Unit 204B"></div>
-        </div>
-        <div class="field"><label for="pCost">Est. Cost <span class="opt">(optional)</span></label><input type="text" id="pCost" placeholder="e.g. $45"></div>
-        <div class="divider"></div>
-        <div class="section-label">Priority</div>
-        <div class="chip-group" id="pUrgencyGrp">
-          <button class="chip selected" data-u="normal" onclick="selU('p',this)"><div class="chip-dot"></div>Can wait</button>
-          <button class="chip" data-u="soon" onclick="selU('p',this)"><div class="chip-dot"></div>Need it soon</button>
-          <button class="chip" data-u="urgent" onclick="selU('p',this)"><div class="chip-dot"></div>Blocking work</button>
-        </div>
-        <div class="field"><label for="pReason">Why It's Needed <span class="opt">(optional)</span></label><textarea id="pReason" placeholder="Briefly explain" style="min-height:70px"></textarea></div>
-        <button class="submit-btn pur-btn" id="pSubmit" onclick="submitPurchase()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Submit Purchase Request
-        </button>
-      </div>
-      <div class="success-screen" id="purchaseSuccess">
-        <div class="success-icon pur"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A6BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <div class="success-title">Request Submitted!</div>
-        <div class="success-sub">Your manager will review and approve the order.</div>
-        <div class="receipt">
-          <div class="receipt-hdr"><span class="receipt-lbl">Purchase Request</span><span class="receipt-time" id="pRecTime"></span></div>
-          <div class="receipt-row"><span class="rk">From</span><span class="rv" id="pRecName"></span></div>
-          <div class="receipt-row"><span class="rk">Item</span><span class="rv" id="pRecItem"></span></div>
-          <div class="receipt-row"><span class="rk">Unit</span><span class="rv" id="pRecUnit"></span></div>
-          <div class="receipt-row"><span class="rk">Priority</span><span class="rv" id="pRecUrg"></span></div>
-        </div>
-        <button class="new-req-btn" onclick="resetPurchase()">Submit another</button>
-        <button class="new-req-btn" onclick="goTo('home')" style="margin-top:4px">Back to home</button>
-      </div>
-    </div>
-    <footer>Rice Pegher Construction LLC</footer>
-  </div>
-</div>
-
-<!-- ═══════════════ DASHBOARD PAGE ═══════════════ -->
-<div class="page" id="dashboard">
-  <div class="dash-topbar">
-    <button class="back-link" onclick="goTo('home')" style="color:rgba(232,201,154,0.5)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      Home
-    </button>
-    <div class="dash-title">All Requests</div>
-    <div class="dash-actions">
-      <button class="icon-btn" onclick="loadRequests()">↻ Refresh</button>
-    </div>
-  </div>
-
-  <div class="page-inner">
-    <div class="tab-row">
-      <button class="tab-btn active" id="tabAll" onclick="setTab('all')">All <span class="tab-count" id="countAll">0</span></button>
-      <button class="tab-btn" id="tabSupply" onclick="setTab('supply')">Supply <span class="tab-count" id="countSupply">0</span></button>
-      <button class="tab-btn" id="tabPurchase" onclick="setTab('purchase')">Purchase <span class="tab-count" id="countPurchase">0</span></button>
-      <button class="tab-btn" id="tabDone" onclick="setTab('done')">Done <span class="tab-count" id="countDone">0</span></button>
-    </div>
-    <div class="requests-list" id="requestsList">
-      <div class="loading-state">Loading requests…</div>
-    </div>
-    <footer>Rice Pegher Construction LLC</footer>
-  </div>
-</div>
-
-<!-- Password Modal -->
-<div class="overlay" id="overlay">
-  <div class="modal" id="modal">
-    <div class="modal-icon">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    </div>
-    <div class="modal-title">Manager Access</div>
-    <div class="modal-sub">Enter your access code to continue.</div>
-    <div class="pw-wrap">
-      <input class="pw-input" id="pwInput" type="text"
-        placeholder="Enter password" maxlength="20" autocomplete="off"
-        onkeydown="handleKey(event)" oninput="clearPwError()">
-      <button class="pw-toggle" onclick="togglePw()" tabindex="-1">
-        <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
-    </div>
-    <div class="pw-error" id="pwError"></div>
-    <div class="modal-actions">
-      <button class="btn btn-enter" onclick="checkPassword()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        Enter
-      </button>
-      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- Bridge: expose nav functions before module loads -->
+<!-- ============================================================
+  BRIDGE SCRIPT — makes ES module functions work in onclick attrs
+  ============================================================ -->
 <script>
 function goTo(p){window._goTo?window._goTo(p):(window._goToQueue=window._goToQueue||[]).push(p)}
 function openModal(){window._openModal?window._openModal():window._pendingModal=true}
 function closeModal(){window._closeModal&&window._closeModal()}
 function checkPassword(){window._checkPassword&&window._checkPassword()}
-function handleOverlayClick(e){window._handleOverlayClick&&window._handleOverlayClick(e)}
 function handleKey(e){window._handleKey&&window._handleKey(e)}
 function clearPwError(){window._clearPwError&&window._clearPwError()}
 function togglePw(){window._togglePw&&window._togglePw()}
-function adj(id,d){window._adj?window._adj(id,d):null}
-function selU(f,el){window._selU&&window._selU(f,el)}
 function submitSupply(){window._submitSupply&&window._submitSupply()}
 function submitPurchase(){window._submitPurchase&&window._submitPurchase()}
-function resetSupply(){window._resetSupply&&window._resetSupply()}
-function resetPurchase(){window._resetPurchase&&window._resetPurchase()}
-function loadRequests(){window._loadRequests&&window._loadRequests()}
-function setTab(t){window._setTab&&window._setTab(t)}
-function markDone(id){window._markDone&&window._markDone(id)}
-function markPending(id){window._markPending&&window._markPending(id)}
-function deleteReq(id){window._deleteReq&&window._deleteReq(id)}
+function adjQty(id,d){window._adjQty?window._adjQty(id,d):null}
+function setUrgency(form,val,el){window._setUrgency&&window._setUrgency(form,val,el)}
+function markFulfilled(id){window._markFulfilled&&window._markFulfilled(id)}
+function confirmFulfill(id){window._confirmFulfill&&window._confirmFulfill(id)}
+function showFulfillConfirm(id,btn){window._showFulfillConfirm&&window._showFulfillConfirm(id,btn)}
+function markOrdered(id){window._markOrdered&&window._markOrdered(id)}
+function dismissPurchase(id){window._dismissPurchase&&window._dismissPurchase(id)}
+function setPurchaseFilter(f){window._setPurchaseFilter&&window._setPurchaseFilter(f)}
+function switchDashTab(t){window._switchDashTab&&window._switchDashTab(t)}
+function toggleHistory(){window._toggleHistory&&window._toggleHistory()}
+function exportCSV(){window._exportCSV&&window._exportCSV()}
+function exportPurchaseCSV(){window._exportPurchaseCSV&&window._exportPurchaseCSV()}
+function selectRoom(id,name){window._selectRoom&&window._selectRoom(id,name)}
+function goBackRoom(){window._goBackRoom&&window._goBackRoom()}
+function submitLogEntry(){window._submitLogEntry&&window._submitLogEntry()}
+function toggleFulfilled(){window._toggleFulfilled&&window._toggleFulfilled()}
+function toggleOrdered(){window._toggleOrdered&&window._toggleOrdered()}
+function toggleSound(){window._toggleSound&&window._toggleSound()}
 </script>
 
-<!-- Firebase -->
+<!-- ============================================================
+  PAGE: HOME
+  ============================================================ -->
+<div class="page active" id="home">
+  <div class="home-hero">
+    <div class="home-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="home-name">Rice Pegher</div>
+    <div class="home-sub">Construction LLC</div>
+    <div class="home-live-badge">
+      <div class="home-live-dot"></div>
+      <span class="home-live-text">Sub Portal — Live</span>
+    </div>
+  </div>
+
+  <div class="home-body">
+    <div class="home-what">What do you need?</div>
+
+    <div class="portal-card supply" onclick="goTo('subportal')">
+      <div class="portal-card-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="portal-card-info">
+        <div class="portal-card-title">Supply Request</div>
+        <div class="portal-card-desc">Tools, materials, or hardware already on site — need something sent from storage.</div>
+      </div>
+      <div class="portal-card-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+    <div class="portal-card purchase" onclick="goTo('subportal')">
+      <div class="portal-card-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div class="portal-card-info">
+        <div class="portal-card-title">Purchase Request</div>
+        <div class="portal-card-desc">Ran out of a material or need new equipment — manager will approve the order.</div>
+      </div>
+      <div class="portal-card-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+    <div class="portal-card manager" onclick="openModal()">
+      <div class="portal-card-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="portal-card-info">
+        <div class="portal-card-title">Manager Access</div>
+        <div class="portal-card-desc">View dashboard, fulfil requests, and manage purchase orders.</div>
+      </div>
+      <div class="portal-card-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(232,201,154,0.4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+    <div class="home-footer">Rice Pegher Construction LLC · Subcontractor Portal</div>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: SUB PORTAL (choose supply vs purchase)
+  ============================================================ -->
+<div class="page" id="subportal">
+  <div class="sub-hero">
+    <button class="sub-back-btn" onclick="goTo('home')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Home
+    </button>
+    <div class="sub-hero-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="sub-hero-title">Rice Pegher</div>
+    <div class="sub-hero-sub">Construction LLC</div>
+    <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(232,201,154,0.07);border:1px solid rgba(232,201,154,0.14);border-radius:20px;padding:5px 13px;margin-top:12px;position:relative;z-index:1;">
+      <div class="home-live-dot"></div>
+      <span style="font-size:10.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,201,154,0.55);">Sub Portal — Live</span>
+    </div>
+  </div>
+
+  <div class="sub-body">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:16px;">What do you need?</div>
+
+    <div class="sub-choice-card supply" onclick="goTo('supplyform')">
+      <div class="sub-choice-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="sub-choice-info">
+        <div class="sub-choice-title">Supply Request</div>
+        <div class="sub-choice-desc">Tools, materials, or hardware already on site — need something sent from storage.</div>
+      </div>
+      <div class="sub-choice-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+    <div class="sub-choice-card purchase" onclick="goTo('purchaseform')">
+      <div class="sub-choice-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div class="sub-choice-info">
+        <div class="sub-choice-title">Purchase Request</div>
+        <div class="sub-choice-desc">Ran out of a material or need new equipment — manager will approve the order.</div>
+      </div>
+      <div class="sub-choice-chev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: SUPPLY FORM
+  ============================================================ -->
+<div class="page" id="supplyform">
+  <div class="form-topbar">
+    <button class="form-back-btn" onclick="goTo('subportal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <button class="form-view-history">View History</button>
+  </div>
+
+  <div class="form-header supply">
+    <div class="form-header-inner">
+      <div class="form-header-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div>
+        <div class="form-header-title">Supply Request</div>
+        <div class="form-header-sub">Your manager will be notified immediately</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="supplyFormBody">
+    <div class="error-banner" id="supplyError"></div>
+
+    <div class="form-card">
+      <div class="form-section-label">About You</div>
+      <div class="form-fields">
+        <div class="f-field">
+          <label class="f-label">Your Name <span class="f-req">*</span></label>
+          <input class="f-input" id="sName" type="text" placeholder="First and last name" autocomplete="name">
+        </div>
+        <div class="f-field">
+          <label class="f-label">Phone <span class="f-opt">(optional)</span></label>
+          <input class="f-input" id="sPhone" type="tel" placeholder="In case we need to reach you">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-label">What You Need</div>
+      <div class="form-fields">
+        <div class="f-field">
+          <label class="f-label">Item(s) Requested <span class="f-req">*</span></label>
+          <textarea class="f-textarea" id="sItems" placeholder="e.g. 4-inch screws, DeWalt drill, 5/8 drywall"></textarea>
+        </div>
+        <div class="f-two">
+          <div class="f-field">
+            <label class="f-label">Quantity <span class="f-req">*</span></label>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="adjQty('sQty',-1)">−</button>
+              <input class="qty-display" id="sQty" type="number" value="1" min="1">
+              <button class="qty-btn" onclick="adjQty('sQty',1)">+</button>
+            </div>
+          </div>
+          <div class="f-field">
+            <label class="f-label">Unit / Location <span class="f-req">*</span></label>
+            <input class="f-input" id="sUnit" type="text" placeholder="e.g. Unit 204B">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-label">How Soon?</div>
+      <div class="form-fields">
+        <div class="urgency-row" id="sUrgencyRow">
+          <button class="urgency-chip no-rush active" onclick="setUrgency('s','no-rush',this)">
+            <span class="urgency-dot green"></span> No rush
+          </button>
+          <button class="urgency-chip soon" onclick="setUrgency('s','soon',this)">
+            <span class="urgency-dot yellow"></span> Need it soon
+          </button>
+          <button class="urgency-chip urgent" onclick="setUrgency('s','urgent',this)">
+            <span class="urgency-dot red"></span> Urgent
+          </button>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Notes <span class="f-opt">(optional)</span></label>
+          <input class="f-input" id="sNotes" type="text" placeholder="Anything else we should know?">
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="supplySubmitBtn" onclick="submitSupply()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Send Request
+    </button>
+  </div>
+
+  <div class="success-screen" id="supplySuccess">
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="success-title">Request Sent!</div>
+    <div class="success-sub">Your manager has been notified.</div>
+    <div class="success-receipt">
+      <div class="receipt-hdr">
+        <span class="receipt-hdr-title">Supply Request</span>
+        <span class="receipt-hdr-time" id="sReceiptTime"></span>
+      </div>
+      <div class="receipt-row"><span class="receipt-key">Name</span><span class="receipt-val" id="sReceiptName"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Items</span><span class="receipt-val" id="sReceiptItems"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Qty</span><span class="receipt-val" id="sReceiptQty"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Location</span><span class="receipt-val" id="sReceiptUnit"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Priority</span><span class="receipt-val" id="sReceiptUrgency"></span></div>
+    </div>
+    <button class="another-btn" onclick="resetSupply()">Submit Another Request</button>
+    <button class="form-back-btn" style="justify-content:center;margin-top:4px;" onclick="goTo('home')">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: PURCHASE FORM
+  ============================================================ -->
+<div class="page" id="purchaseform">
+  <div class="form-topbar">
+    <button class="form-back-btn" onclick="goTo('subportal')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <button class="form-view-history">View History</button>
+  </div>
+
+  <div class="form-header purchase">
+    <div class="form-header-inner">
+      <div class="form-header-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div>
+        <div class="form-header-title" style="color:white;">Purchase Request</div>
+        <div class="form-header-sub">Manager will review and approve the order</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="purchaseFormBody">
+    <div class="error-banner" id="purchaseError"></div>
+
+    <div class="form-card">
+      <div class="form-section-label blue">About You</div>
+      <div class="form-fields">
+        <div class="f-field">
+          <label class="f-label">Your Name <span class="f-req">*</span></label>
+          <input class="f-input" id="pName" type="text" placeholder="First and last name" autocomplete="name">
+        </div>
+        <div class="f-field">
+          <label class="f-label">Phone <span class="f-opt">(optional)</span></label>
+          <input class="f-input" id="pPhone" type="tel" placeholder="In case we need to reach you">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-label blue">What Needs to Be Purchased</div>
+      <div class="form-fields">
+        <div class="f-field">
+          <label class="f-label">Item / Material <span class="f-req">*</span></label>
+          <input class="f-input" id="pItem" type="text" placeholder="e.g. 2×4 lumber, PVC fittings, concrete mix">
+        </div>
+        <div class="f-two">
+          <div class="f-field">
+            <label class="f-label">Quantity <span class="f-req">*</span></label>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="adjQty('pQty',-1)">−</button>
+              <input class="qty-display" id="pQty" type="number" value="1" min="1">
+              <button class="qty-btn" onclick="adjQty('pQty',1)">+</button>
+            </div>
+          </div>
+          <div class="f-field">
+            <label class="f-label">Unit / Location <span class="f-req">*</span></label>
+            <input class="f-input" id="pUnit" type="text" placeholder="e.g. Unit 204B">
+          </div>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Estimated Cost <span class="f-opt">(optional)</span></label>
+          <input class="f-input" id="pCost" type="text" placeholder="e.g. $45">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-label blue">Priority</div>
+      <div class="form-fields">
+        <div class="urgency-row" id="pUrgencyRow">
+          <button class="urgency-chip no-rush active" onclick="setUrgency('p','no-rush',this)">
+            <span class="urgency-dot green"></span> Can wait
+          </button>
+          <button class="urgency-chip soon" onclick="setUrgency('p','soon',this)">
+            <span class="urgency-dot yellow"></span> Need it soon
+          </button>
+          <button class="urgency-chip urgent" onclick="setUrgency('p','urgent',this)">
+            <span class="urgency-dot red"></span> Blocking work
+          </button>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Why It's Needed <span class="f-opt">(optional)</span></label>
+          <textarea class="f-textarea" id="pReason" placeholder="Briefly explain what you ran out of or what this is for" style="min-height:70px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn blue-btn" id="purchaseSubmitBtn" onclick="submitPurchase()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Submit Purchase Request
+    </button>
+  </div>
+
+  <div class="success-screen" id="purchaseSuccess">
+    <div class="success-icon" style="background:var(--blue-bg);">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="success-title" style="color:var(--blue);">Request Submitted!</div>
+    <div class="success-sub">Manager will review and approve.</div>
+    <div class="success-receipt">
+      <div class="receipt-hdr" style="background:linear-gradient(135deg,var(--blue-2),#1E3D6A);">
+        <span class="receipt-hdr-title" style="color:white;">Purchase Request</span>
+        <span class="receipt-hdr-time" id="pReceiptTime"></span>
+      </div>
+      <div class="receipt-row"><span class="receipt-key">Name</span><span class="receipt-val" id="pReceiptName"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Item</span><span class="receipt-val" id="pReceiptItem"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Qty</span><span class="receipt-val" id="pReceiptQty"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Location</span><span class="receipt-val" id="pReceiptUnit"></span></div>
+      <div class="receipt-row"><span class="receipt-key">Priority</span><span class="receipt-val" id="pReceiptUrgency"></span></div>
+    </div>
+    <button class="another-btn" onclick="resetPurchase()">Submit Another Request</button>
+    <button class="form-back-btn" style="justify-content:center;margin-top:4px;" onclick="goTo('home')">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: MANAGER DASHBOARD
+  ============================================================ -->
+<div class="page" id="dashboard">
+  <div class="dash-header">
+    <div class="dash-topbar">
+      <button class="dash-home-btn" onclick="goTo('home')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Home
+      </button>
+      <div class="dash-action-btns">
+        <button class="dash-action-btn" id="soundBtn" onclick="toggleSound()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="soundIcon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="soundLabel">Sound on</span>
+        </button>
+        <button class="dash-action-btn" onclick="window.print()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print
+        </button>
+      </div>
+    </div>
+    <div class="dash-title-area">
+      <div class="dash-company">Rice Pegher Construction LLC</div>
+      <div class="dash-system">Inventory Management System</div>
+      <div class="dash-entries-badge">
+        <div class="dash-entries-dot"></div>
+        <span class="dash-entries-text" id="dashEntriesText">0 entries today</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- Stats -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num zero" id="statFulfilled">0</div>
+        <div class="stat-label">Fulfilled</div>
+        <div class="stat-sub">supply</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num zero" id="statPending">0</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-sub">supply</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num zero" id="statToOrder">0</div>
+        <div class="stat-label">To Order</div>
+        <div class="stat-sub">purchase</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num zero" id="statLogged">0</div>
+        <div class="stat-label">Logged</div>
+        <div class="stat-sub">inventory</div>
+      </div>
+    </div>
+
+    <!-- Purchase Requests -->
+    <div class="dash-card">
+      <div class="pur-header">
+        <div>
+          <div class="pur-header-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="pur-title">Purchase Requests</span>
+            <span class="pur-badge zero" id="purBadge">0</span>
+          </div>
+          <div class="pur-sub">Items that need to be ordered or bought</div>
+        </div>
+        <button class="pur-export-btn" onclick="exportPurchaseCSV()">↓ Export CSV</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-pf="all" onclick="setPurchaseFilter('all')">All</button>
+        <button class="filter-chip" data-pf="urgent" onclick="setPurchaseFilter('urgent')">🔴 Urgent</button>
+        <button class="filter-chip" data-pf="can-wait" onclick="setPurchaseFilter('can-wait')">Can wait</button>
+      </div>
+      <div class="req-list" id="purList"></div>
+      <div class="empty-state" id="purEmpty">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <div class="empty-text">No purchase requests</div>
+        <div class="empty-sub">Sub requests to buy items will appear here</div>
+      </div>
+      <div id="purOrderedSection" style="display:none;">
+        <button class="section-toggle" onclick="toggleOrdered()">
+          <div class="section-toggle-left">
+            <span class="section-toggle-label">Ordered Today</span>
+            <span class="section-count-chip blue" id="purOrderedChip">0</span>
+          </div>
+          <span class="section-chev" id="purOrderedChev">›</span>
+        </button>
+        <div class="section-list" id="purOrderedList"></div>
+      </div>
+    </div>
+
+    <!-- Pending Supply Requests -->
+    <div class="dash-card">
+      <div class="pend-header">
+        <div class="pend-title-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="pend-title">Pending Requests</span>
+          <span class="pend-badge zero" id="pendBadge">0</span>
+        </div>
+        <div class="pend-sub">Supply requests waiting to be fulfilled</div>
+      </div>
+      <div class="req-list" id="pendList"></div>
+      <div class="empty-state" id="pendEmpty">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <div class="empty-text">No pending requests</div>
+        <div class="empty-sub">New sub requests will appear here</div>
+      </div>
+      <div id="fulfilledSection" style="display:none;">
+        <button class="section-toggle" onclick="toggleFulfilled()">
+          <div class="section-toggle-left">
+            <span class="section-toggle-label">Fulfilled Today</span>
+            <span class="section-count-chip green" id="fulfilledChip">0</span>
+          </div>
+          <span class="section-chev" id="fulfilledChev">›</span>
+        </button>
+        <div class="section-list" id="fulfilledList"></div>
+      </div>
+    </div>
+
+    <!-- Log / Room view -->
+    <div class="dash-card">
+      <div class="view-tabs">
+        <button class="view-tab active" id="tabLog" onclick="switchDashTab('log')">Log Entry</button>
+        <button class="view-tab" id="tabRoom" onclick="switchDashTab('room')">By Room</button>
+        <button class="view-tab" id="tabSub" onclick="switchDashTab('sub')">By Sub</button>
+      </div>
+
+      <!-- Log tab: room selector then form -->
+      <div id="tabLogContent">
+        <div id="roomSelectorWrap">
+          <div class="room-select-label">Select Storage Location</div>
+          <div class="room-select-note">Choose where the item is being pulled from, then log the request below.</div>
+          <button class="room-btn" onclick="selectRoom('storage-a','Storage Room A')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 10l9-7 9 7"/><rect x="9" y="14" width="6" height="7"/></svg>Storage Room A</span><span class="room-chev">›</span>
+          </button>
+          <button class="room-btn" onclick="selectRoom('storage-b','Storage Room B')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 10l9-7 9 7"/><rect x="9" y="14" width="6" height="7"/></svg>Storage Room B</span><span class="room-chev">›</span>
+          </button>
+          <button class="room-btn" onclick="selectRoom('storage-c','Storage Room C')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 10l9-7 9 7"/><rect x="9" y="14" width="6" height="7"/></svg>Storage Room C</span><span class="room-chev">›</span>
+          </button>
+          <button class="room-btn" onclick="selectRoom('storage-d','Storage Room D')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 10l9-7 9 7"/><rect x="9" y="14" width="6" height="7"/></svg>Storage Room D</span><span class="room-chev">›</span>
+          </button>
+          <button class="room-btn" onclick="selectRoom('storage-e','Storage Room E')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 10l9-7 9 7"/><rect x="9" y="14" width="6" height="7"/></svg>Storage Room E</span><span class="room-chev">›</span>
+          </button>
+          <button class="room-btn" onclick="selectRoom('shed','Shed')">
+            <span class="room-btn-label"><svg class="room-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="12" width="20" height="9" rx="1"/><path d="M1 12l11-9 11 9"/><line x1="8" y1="21" x2="8" y2="14"/><line x1="16" y1="21" x2="16" y2="14"/></svg>Shed</span><span class="room-chev">›</span>
+          </button>
+        </div>
+
+        <!-- Log entry form (shown after room selected) -->
+        <div id="logFormWrap" style="display:none; padding:16px 16px 20px;">
+          <div class="log-form-banner">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse-dot 2s ease-in-out infinite;"></div>
+              <span class="log-form-room-name" id="logFormRoomName">Storage Room A</span>
+            </div>
+            <button class="log-form-change-btn" onclick="goBackRoom()">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Change room
+            </button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="f-field">
+              <label class="f-label">Issued By <span class="f-req">*</span></label>
+              <input class="f-input" id="logIssuedBy" type="text" placeholder="Manager / main contractor name">
+            </div>
+            <div class="f-field">
+              <label class="f-label">Requested By <span class="f-req">*</span></label>
+              <input class="f-input" id="logReqBy" type="text" placeholder="Subcontractor name">
+            </div>
+            <div class="f-field">
+              <label class="f-label">Items Issued <span class="f-req">*</span></label>
+              <textarea class="f-textarea" id="logItems" placeholder="Include quantities — e.g. 2 boxes of 4-inch screws, 1 DeWalt drill"></textarea>
+            </div>
+            <div class="f-field">
+              <label class="f-label">Unit / Apt # <span class="f-req">*</span></label>
+              <input class="f-input" id="logUnit" type="text" placeholder="e.g. 204B">
+            </div>
+            <button class="submit-btn" style="margin:8px 0 0;" onclick="submitLogEntry()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Submit Log Entry
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabRoomContent" style="display:none; padding:16px 16px 20px;">
+        <div id="roomViewContent" style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">No entries yet today.</div>
+      </div>
+      <div id="tabSubContent" style="display:none; padding:16px 16px 20px;">
+        <div id="subViewContent" style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">No entries yet today.</div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" id="dashSearch" placeholder="Search entries — name, room, items...">
+    </div>
+
+    <!-- History -->
+    <div class="history-pill" onclick="toggleHistory()">
+      <div class="history-pill-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <div class="history-pill-label">Previous Days</div>
+          <div class="history-pill-sub">View past log entries</div>
+        </div>
+      </div>
+      <span class="history-pill-chev" id="historyChev">›</span>
+    </div>
+    <div class="history-panel" id="historyPanel">
+      <div style="font-size:13px;color:var(--muted);text-align:center;padding:16px 0;">No previous entries.</div>
+    </div>
+
+    <!-- Export -->
+    <div class="export-bar">
+      <div class="export-bar-text"><strong id="exportTotal">0 total entries</strong><span id="exportToday">0 logged today</span></div>
+      <button class="export-btn" onclick="exportCSV()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export CSV
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  PASSWORD MODAL
+  ============================================================ -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-lock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="modal-title">Manager Access</div>
+    <div class="modal-sub">Enter your access code to continue.</div>
+    <div class="pw-input-wrap" id="pwWrap">
+      <input id="pwInput" type="password" placeholder="Enter password" maxlength="20" autocomplete="off" onkeydown="handleKey(event)" oninput="clearPwError()">
+      <button class="pw-toggle" onclick="togglePw()" tabindex="-1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="pwEyeIcon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <div class="pw-error" id="pwError"></div>
+    <button class="modal-enter-btn" onclick="checkPassword()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Enter
+    </button>
+    <button class="modal-cancel-btn" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ============================================================
+  FIREBASE + APP LOGIC
+  ============================================================ -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDQq7l8t8DrkO2v2qPY6jFriW-9-e8EVJo",
@@ -673,56 +1517,79 @@ const firebaseConfig = {
   projectId: "rice-pegher",
   storageBucket: "rice-pegher.firebasestorage.app",
   messagingSenderId: "899259978658",
-  appId: "1:899259978658:web:ad9904fc108baec158d8fb",
-  measurementId: "G-Y7VESTERFT"
+  appId: "1:899259978658:web:ad9904fc108baec158d8fb"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 const PASS = 'RP2016';
-let currentTab = 'all';
-let allRequests = [];
-let sUrgency = 'normal';
-let pUrgency = 'normal';
 
-const urgLabel = { normal:'No rush', soon:'Need it soon', urgent:'Urgent' };
-const pUrgLabel = { normal:'Can wait', soon:'Need it soon', urgent:'Blocking work' };
+// ── State ──────────────────────────────────────────────────────
+let supplyUrgency = 'no-rush';
+let purchaseUrgency = 'no-rush';
+let purchaseFilter = 'all';
+let soundEnabled = true;
+let currentDashTab = 'log';
+let currentRoom = null;
+let currentRoomName = null;
+let supplyRequests = [];
+let purchaseRequests = [];
+let logEntries = [];
 
-// ── PAGE NAV ──
+// ── Navigation ─────────────────────────────────────────────────
 function _goToImpl(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(pageId).classList.add('active');
-  window.scrollTo(0, 0);
-  if (pageId === 'dashboard') _loadRequestsImpl();
+  const page = document.getElementById(pageId);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  if (pageId === 'dashboard') loadDashboard();
 }
 window._goTo = _goToImpl;
 window.goTo = _goToImpl;
-// flush any queued goTo calls from before module loaded
 (window._goToQueue||[]).forEach(p => _goToImpl(p));
 delete window._goToQueue;
 
-// ── MODAL ──
+// ── Password modal ─────────────────────────────────────────────
 window._openModal = window.openModal = function() {
   const overlay = document.getElementById('overlay');
   const inp = document.getElementById('pwInput');
   overlay.classList.add('open');
   inp.value = '';
-  setTimeout(() => { inp.focus(); inp.click(); }, 150);
+  document.getElementById('pwError').textContent = '';
+  document.getElementById('pwWrap').classList.remove('shake');
+  setTimeout(() => { inp.focus(); }, 150);
 };
-if (window._pendingModal) { window._openModal(); delete window._pendingModal; }
+if (window._pendingModal) { window.openModal(); delete window._pendingModal; }
+
 window._closeModal = window.closeModal = function() {
   document.getElementById('overlay').classList.remove('open');
-  document.getElementById('pwInput').value = '';
-  document.getElementById('pwError').textContent = '';
-  document.getElementById('pwInput').classList.remove('shake');
 };
-window._handleOverlayClick = window.handleOverlayClick = function(e) { if (e.target === document.getElementById('overlay')) window.closeModal(); };
-window._handleKey = window.handleKey = function(e) { if (e.key === 'Enter') window.checkPassword(); if (e.key === 'Escape') window.closeModal(); };
-window._clearPwError = window.clearPwError = function() { document.getElementById('pwError').textContent = ''; document.getElementById('pwInput').classList.remove('shake'); };
+
+window._checkPassword = window.checkPassword = function() {
+  const val = document.getElementById('pwInput').value.trim();
+  if (val === PASS) {
+    closeModal();
+    _goToImpl('dashboard');
+  } else {
+    document.getElementById('pwError').textContent = 'Incorrect access code.';
+    const wrap = document.getElementById('pwWrap');
+    wrap.classList.remove('shake');
+    void wrap.offsetWidth;
+    wrap.classList.add('shake');
+  }
+};
+
+window._handleKey = window.handleKey = function(e) {
+  if (e.key === 'Enter') checkPassword();
+};
+window._clearPwError = window.clearPwError = function() {
+  document.getElementById('pwError').textContent = '';
+};
 window._togglePw = window.togglePw = function() {
   const inp = document.getElementById('pwInput');
-  const icon = document.getElementById('eyeIcon');
+  const icon = document.getElementById('pwEyeIcon');
   if (inp.type === 'password') {
     inp.type = 'text';
     icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
@@ -731,203 +1598,548 @@ window._togglePw = window.togglePw = function() {
     icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
   }
 };
-window._checkPassword = window.checkPassword = function() {
-  const val = document.getElementById('pwInput').value.trim();
-  if (val === PASS) {
-    closeModal();
-    goTo('dashboard');
-  } else {
-    const inp = document.getElementById('pwInput');
-    inp.classList.add('shake');
-    document.getElementById('pwError').textContent = 'Incorrect access code.';
-    inp.value = '';
-    setTimeout(() => inp.classList.remove('shake'), 400);
-  }
-};
 
-// ── UTILS ──
-window._adj = window.adj = function(id, d) {
+// ── Quantity stepper ───────────────────────────────────────────
+window._adjQty = window.adjQty = function(id, delta) {
   const el = document.getElementById(id);
-  el.value = Math.max(1, (parseInt(el.value) || 1) + d);
+  if (!el) return;
+  const val = Math.max(1, (parseInt(el.value)||1) + delta);
+  el.value = val;
 };
-window._selU = window.selU = function(form, el) {
-  const grp = form === 's' ? 'sUrgencyGrp' : 'pUrgencyGrp';
-  document.querySelectorAll('#' + grp + ' .chip').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
-  if (form === 's') sUrgency = el.dataset.u;
-  else pUrgency = el.dataset.u;
-};
-function showErr(id, msg) { const b = document.getElementById(id); b.textContent = msg; b.style.display = 'block'; }
-function clearErr(id) { document.getElementById(id).style.display = 'none'; }
-function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-// ── SUBMIT SUPPLY ──
+// ── Urgency chips ──────────────────────────────────────────────
+window._setUrgency = window.setUrgency = function(form, val, el) {
+  if (form === 's') supplyUrgency = val;
+  else purchaseUrgency = val;
+  const row = document.getElementById(form === 's' ? 'sUrgencyRow' : 'pUrgencyRow');
+  row.querySelectorAll('.urgency-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+};
+
+// ── SUBMIT SUPPLY ──────────────────────────────────────────────
 window._submitSupply = window.submitSupply = async function() {
-  clearErr('supplyErr');
   const name = document.getElementById('sName').value.trim();
-  const phone = document.getElementById('sPhone').value.trim();
   const items = document.getElementById('sItems').value.trim();
   const qty = parseInt(document.getElementById('sQty').value) || 1;
   const unit = document.getElementById('sUnit').value.trim();
+  const phone = document.getElementById('sPhone').value.trim();
   const notes = document.getElementById('sNotes').value.trim();
-  if (!name) return showErr('supplyErr', 'Enter your name.');
-  if (!items) return showErr('supplyErr', 'Describe what you need.');
-  if (!unit) return showErr('supplyErr', 'Enter your unit or location.');
-  const btn = document.getElementById('sSubmit');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending…';
-  const time = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+
+  const errEl = document.getElementById('supplyError');
+  if (!name || !items || !unit) {
+    errEl.textContent = 'Please fill in all required fields.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const btn = document.getElementById('supplySubmitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Sending…';
+
   try {
-    await addDoc(collection(db,'requests'),{type:'supply',name,phone,items,qty,unit,notes,urgency:sUrgency,status:'pending',time,createdAt:serverTimestamp()});
-    document.getElementById('sRecTime').textContent = time;
-    document.getElementById('sRecName').textContent = name;
-    document.getElementById('sRecItems').textContent = items;
-    document.getElementById('sRecUnit').textContent = unit;
-    document.getElementById('sRecUrg').textContent = urgLabel[sUrgency];
-    document.getElementById('supplyBody').style.display = 'none';
-    document.getElementById('supplySuccess').style.display = 'flex';
+    const docRef = await addDoc(collection(db, 'supplyRequests'), {
+      name, items, qty, unit, phone, notes,
+      urgency: supplyUrgency,
+      fulfilled: false,
+      timestamp: serverTimestamp()
+    });
+
+    // Show success
+    document.getElementById('supplyFormBody').style.display = 'none';
+    const success = document.getElementById('supplySuccess');
+    success.style.display = 'flex';
+    const now = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+    document.getElementById('sReceiptTime').textContent = now;
+    document.getElementById('sReceiptName').textContent = name;
+    document.getElementById('sReceiptItems').textContent = items;
+    document.getElementById('sReceiptQty').textContent = qty;
+    document.getElementById('sReceiptUnit').textContent = unit;
+    document.getElementById('sReceiptUrgency').textContent = urgencyText(supplyUrgency);
   } catch(e) {
-    showErr('supplyErr','Could not send. Check your connection and try again.');
-    btn.disabled = false; btn.innerHTML = '↑ Send Request';
+    errEl.textContent = 'Failed to send. Please try again.';
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Request';
   }
 };
+
 window._resetSupply = window.resetSupply = function() {
+  document.getElementById('sName').value = '';
+  document.getElementById('sPhone').value = '';
+  document.getElementById('sItems').value = '';
+  document.getElementById('sQty').value = 1;
+  document.getElementById('sUnit').value = '';
+  document.getElementById('sNotes').value = '';
+  supplyUrgency = 'no-rush';
+  document.querySelectorAll('#sUrgencyRow .urgency-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#sUrgencyRow .no-rush').classList.add('active');
+  document.getElementById('supplyFormBody').style.display = 'block';
   document.getElementById('supplySuccess').style.display = 'none';
-  document.getElementById('supplyBody').style.display = 'flex';
-  ['sName','sPhone','sItems','sUnit','sNotes'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('sQty').value = '1';
-  document.querySelectorAll('#sUrgencyGrp .chip').forEach(c=>c.classList.remove('selected'));
-  document.querySelector('#sUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
-  sUrgency = 'normal'; clearErr('supplyErr');
-  const btn = document.getElementById('sSubmit');
-  btn.disabled = false; btn.innerHTML = '↑ Send Request';
+  document.getElementById('supplySubmitBtn').disabled = false;
+  document.getElementById('supplySubmitBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Request';
 };
 
-// ── SUBMIT PURCHASE ──
+// ── SUBMIT PURCHASE ────────────────────────────────────────────
 window._submitPurchase = window.submitPurchase = async function() {
-  clearErr('purchaseErr');
   const name = document.getElementById('pName').value.trim();
-  const phone = document.getElementById('pPhone').value.trim();
   const item = document.getElementById('pItem').value.trim();
   const qty = parseInt(document.getElementById('pQty').value) || 1;
   const unit = document.getElementById('pUnit').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
   const cost = document.getElementById('pCost').value.trim();
   const reason = document.getElementById('pReason').value.trim();
-  if (!name) return showErr('purchaseErr','Enter your name.');
-  if (!item) return showErr('purchaseErr','Enter the item to be purchased.');
-  if (!unit) return showErr('purchaseErr','Enter your unit or location.');
-  const btn = document.getElementById('pSubmit');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending…';
-  const time = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
-  try {
-    await addDoc(collection(db,'requests'),{type:'purchase',name,phone,item,qty,unit,cost,reason,urgency:pUrgency,status:'pending',time,createdAt:serverTimestamp()});
-    document.getElementById('pRecTime').textContent = time;
-    document.getElementById('pRecName').textContent = name;
-    document.getElementById('pRecItem').textContent = (qty>1?'x'+qty+' ':'')+item;
-    document.getElementById('pRecUnit').textContent = unit;
-    document.getElementById('pRecUrg').textContent = pUrgLabel[pUrgency];
-    document.getElementById('purchaseBody').style.display = 'none';
-    document.getElementById('purchaseSuccess').style.display = 'flex';
-  } catch(e) {
-    showErr('purchaseErr','Could not send. Check your connection and try again.');
-    btn.disabled = false; btn.innerHTML = '↑ Submit Purchase Request';
-  }
-};
-window._resetPurchase = window.resetPurchase = function() {
-  document.getElementById('purchaseSuccess').style.display = 'none';
-  document.getElementById('purchaseBody').style.display = 'flex';
-  ['pName','pPhone','pItem','pUnit','pCost','pReason'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('pQty').value = '1';
-  document.querySelectorAll('#pUrgencyGrp .chip').forEach(c=>c.classList.remove('selected'));
-  document.querySelector('#pUrgencyGrp .chip[data-u="normal"]').classList.add('selected');
-  pUrgency = 'normal'; clearErr('purchaseErr');
-  const btn = document.getElementById('pSubmit');
-  btn.disabled = false; btn.innerHTML = '↑ Submit Purchase Request';
-};
 
-// ── DASHBOARD ──
-async function _loadRequestsImpl() {
-  const list = document.getElementById('requestsList');
-  list.innerHTML = '<div class="loading-state">Loading…</div>';
-  try {
-    const q = query(collection(db,'requests'), orderBy('createdAt','desc'));
-    const snap = await getDocs(q);
-    allRequests = snap.docs.map(d=>({id:d.id,...d.data()}));
-    renderRequests();
-  } catch(e) {
-    list.innerHTML = '<div class="loading-state">Error loading. Check your connection.</div>';
-  }
-}
-window._loadRequests = window.loadRequests = _loadRequestsImpl;
-window._setTab = window.setTab = function(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');
-  renderRequests();
-};
-function renderRequests() {
-  const pending = allRequests.filter(r=>r.status!=='done');
-  const supply  = pending.filter(r=>r.type==='supply');
-  const purchase= pending.filter(r=>r.type==='purchase');
-  const done    = allRequests.filter(r=>r.status==='done');
-  document.getElementById('countAll').textContent = pending.length;
-  document.getElementById('countSupply').textContent = supply.length;
-  document.getElementById('countPurchase').textContent = purchase.length;
-  document.getElementById('countDone').textContent = done.length;
-  let filtered = currentTab==='all'?pending:currentTab==='supply'?supply:currentTab==='purchase'?purchase:done;
-  const list = document.getElementById('requestsList');
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>No requests here yet.</div>';
+  const errEl = document.getElementById('purchaseError');
+  if (!name || !item || !unit) {
+    errEl.textContent = 'Please fill in all required fields.';
+    errEl.style.display = 'block';
     return;
   }
-  list.innerHTML = filtered.map(r => {
-    const isS = r.type==='supply';
-    const isDone = r.status==='done';
-    const urg = r.urgency||'normal';
-    const urgMap = isS ? urgLabel : pUrgLabel;
-    const itemText = isS ? esc(r.items) : (r.qty>1?'x'+r.qty+' ':'')+esc(r.item);
-    const extra = r.notes||r.reason ? `<div class="req-extra">${esc(r.notes||r.reason)}</div>` : '';
-    const costLine = r.cost ? `<div class="req-extra">Est: ${esc(r.cost)}</div>` : '';
-    return `<div class="req-card">
-      <div class="req-card-top">
-        <div class="req-card-row1">
-          <div class="req-name">${esc(r.name)}</div>
-          <div class="req-time">${esc(r.time||'')}</div>
-        </div>
-        <div class="req-items">${itemText}</div>
-        <div class="req-meta">
-          <span class="badge type-${r.type}">${isS?'Supply':'Purchase'}</span>
-          <span class="badge unit">${esc(r.unit||'')}</span>
-          <span class="badge urgency-${urg}">${urgMap[urg]}</span>
-          <span class="badge status-${isDone?'done':'pending'}">${isDone?'✓ Done':'Pending'}</span>
-        </div>
-        ${extra}${costLine}
-      </div>
-      <div class="req-card-actions">
-        ${!isDone
-          ? `<button class="action-btn complete-btn" onclick="markDone('${r.id}')">✓ Mark Complete</button>`
-          : `<button class="action-btn complete-btn" onclick="markPending('${r.id}')">↩ Reopen</button>`
-        }
-        <button class="action-btn delete-btn" onclick="deleteReq('${r.id}')">Delete</button>
-      </div>
-    </div>`;
-  }).join('');
+  errEl.style.display = 'none';
+
+  const btn = document.getElementById('purchaseSubmitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Submitting…';
+
+  try {
+    await addDoc(collection(db, 'purchaseRequests'), {
+      name, item, qty, unit, phone, cost, reason,
+      urgency: purchaseUrgency,
+      ordered: false,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById('purchaseFormBody').style.display = 'none';
+    const success = document.getElementById('purchaseSuccess');
+    success.style.display = 'flex';
+    const now = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+    document.getElementById('pReceiptTime').textContent = now;
+    document.getElementById('pReceiptName').textContent = name;
+    document.getElementById('pReceiptItem').textContent = item;
+    document.getElementById('pReceiptQty').textContent = qty;
+    document.getElementById('pReceiptUnit').textContent = unit;
+    document.getElementById('pReceiptUrgency').textContent = purchaseUrgencyText(purchaseUrgency);
+  } catch(e) {
+    errEl.textContent = 'Failed to submit. Please try again.';
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Submit Purchase Request';
+  }
+};
+
+window._resetPurchase = window.resetPurchase = function() {
+  ['pName','pPhone','pItem','pUnit','pCost','pReason'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('pQty').value = 1;
+  purchaseUrgency = 'no-rush';
+  document.querySelectorAll('#pUrgencyRow .urgency-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#pUrgencyRow .no-rush').classList.add('active');
+  document.getElementById('purchaseFormBody').style.display = 'block';
+  document.getElementById('purchaseSuccess').style.display = 'none';
+  document.getElementById('purchaseSubmitBtn').disabled = false;
+  document.getElementById('purchaseSubmitBtn').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Submit Purchase Request';
+};
+
+// ── DASHBOARD LOAD ─────────────────────────────────────────────
+async function loadDashboard() {
+  // Real-time listener for supply requests
+  onSnapshot(query(collection(db,'supplyRequests'), orderBy('timestamp','desc')), snap => {
+    supplyRequests = snap.docs.map(d => ({id:d.id,...d.data()}));
+    renderPending();
+    updateStats();
+  });
+
+  // Real-time listener for purchase requests
+  onSnapshot(query(collection(db,'purchaseRequests'), orderBy('timestamp','desc')), snap => {
+    purchaseRequests = snap.docs.map(d => ({id:d.id,...d.data()}));
+    renderPurchase();
+    updateStats();
+  });
+
+  // Real-time listener for log entries
+  onSnapshot(query(collection(db,'logEntries'), orderBy('timestamp','desc')), snap => {
+    logEntries = snap.docs.map(d => ({id:d.id,...d.data()}));
+    updateStats();
+    renderByRoom();
+    renderBySub();
+  });
 }
-window._markDone = window.markDone = async function(id) {
-  await updateDoc(doc(db,'requests',id),{status:'done'});
-  const r = allRequests.find(r=>r.id===id); if(r) r.status='done';
-  renderRequests();
+
+// ── RENDER PENDING SUPPLY ──────────────────────────────────────
+function renderPending() {
+  const active = supplyRequests.filter(r => !r.fulfilled);
+  const done = supplyRequests.filter(r => r.fulfilled);
+  const badge = document.getElementById('pendBadge');
+  badge.textContent = active.length;
+  badge.className = 'pend-badge' + (active.length===0?' zero':'');
+
+  const list = document.getElementById('pendList');
+  const empty = document.getElementById('pendEmpty');
+  if (active.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'flex';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = active.map(r => {
+      const mins = ageMinutes(r.timestamp);
+      return `<div class="req-card${mins>=120?' overdue':''}" id="rc-${r.id}">
+        <div class="req-top">
+          <div>
+            <div class="req-name">${r.name||'Unknown'}</div>
+            <div class="req-time${mins>=120?' stale':''}">${timeAgo(r.timestamp)}${mins>=120?' 🔴 Overdue':mins>=15?' ⚠️':''}</div>
+          </div>
+          <span class="req-urgency ${r.urgency||'no-rush'}">${urgencyText(r.urgency)}</span>
+        </div>
+        <div class="req-items">${r.qty>1?`<strong>×${r.qty}</strong> `:''}${r.items||''}</div>
+        <div class="req-meta">
+          <span>📍 ${r.unit||''}</span>
+          ${r.phone?`<span>📞 ${r.phone}</span>`:''}
+          ${r.notes?`<span>💬 ${r.notes}</span>`:''}
+        </div>
+        <button class="req-fulfill-btn" onclick="showFulfillConfirm('${r.id}',this)">✓ Mark Fulfilled</button>
+        <div class="fulfill-confirm" id="fc-${r.id}">
+          <div class="fulfill-label">Who fulfilled this?</div>
+          <div class="fulfill-row">
+            <input class="fulfill-who-input" id="fw-${r.id}" placeholder="Your name" value="${localStorage.getItem('rp_manager')||''}">
+            <button class="fulfill-confirm-btn" onclick="confirmFulfill('${r.id}')">Confirm</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const fulSection = document.getElementById('fulfilledSection');
+  const chip = document.getElementById('fulfilledChip');
+  if (done.length > 0) {
+    fulSection.style.display = 'block';
+    chip.textContent = done.length;
+    const fulList = document.getElementById('fulfilledList');
+    fulList.innerHTML = done.map(r => `
+      <div style="background:#F9F8F6;border:1px solid var(--border);border-radius:9px;padding:10px 13px;margin-bottom:8px;opacity:0.7;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <span style="font-size:13px;font-weight:700;color:var(--text);">${r.name||''}</span>
+          <span style="font-size:11px;color:var(--muted);">${timeAgo(r.timestamp)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text);margin-bottom:2px;">${r.items||''}</div>
+        ${r.fulfilledBy?`<div style="font-size:11px;color:var(--success);font-weight:600;">✓ Fulfilled by ${r.fulfilledBy}</div>`:''}
+      </div>`).join('');
+  } else {
+    fulSection.style.display = 'none';
+  }
+}
+
+// ── MARK FULFILLED ─────────────────────────────────────────────
+window._showFulfillConfirm = window.showFulfillConfirm = function(id, btn) {
+  const fc = document.getElementById('fc-'+id);
+  if (fc) { fc.classList.toggle('open'); }
 };
-window._markPending = window.markPending = async function(id) {
-  await updateDoc(doc(db,'requests',id),{status:'pending'});
-  const r = allRequests.find(r=>r.id===id); if(r) r.status='pending';
-  renderRequests();
+
+window._confirmFulfill = window.confirmFulfill = async function(id) {
+  const who = document.getElementById('fw-'+id)?.value.trim() || '';
+  if (who) localStorage.setItem('rp_manager', who);
+  try {
+    await updateDoc(doc(db,'supplyRequests',id), { fulfilled:true, fulfilledBy:who, fulfilledAt: serverTimestamp() });
+  } catch(e) { alert('Error: '+e.message); }
 };
-window._deleteReq = window.deleteReq = async function(id) {
-  if(!confirm('Delete this request?')) return;
-  await deleteDoc(doc(db,'requests',id));
-  allRequests = allRequests.filter(r=>r.id!==id);
-  renderRequests();
+
+// ── RENDER PURCHASE ────────────────────────────────────────────
+function renderPurchase() {
+  const active = purchaseRequests.filter(r => !r.ordered);
+  const done = purchaseRequests.filter(r => r.ordered);
+  const badge = document.getElementById('purBadge');
+  badge.textContent = active.length;
+  badge.className = 'pur-badge' + (active.length===0?' zero':'');
+
+  let filtered = active;
+  if (purchaseFilter === 'urgent') filtered = active.filter(r => r.urgency==='urgent');
+  if (purchaseFilter === 'can-wait') filtered = active.filter(r => !r.urgency || r.urgency==='no-rush');
+
+  const list = document.getElementById('purList');
+  const empty = document.getElementById('purEmpty');
+  if (active.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'flex';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = filtered.length === 0
+      ? '<div style="text-align:center;padding:20px;font-size:13px;color:var(--muted);">No requests match this filter.</div>'
+      : filtered.map(r => `<div class="pur-card" id="pur-${r.id}">
+          <div class="req-top">
+            <div>
+              <div class="pur-name">${r.name||''}</div>
+              <div class="pur-time">${timeAgo(r.timestamp)}${r.phone?' · '+r.phone:''}</div>
+            </div>
+            <span class="pur-urgency ${r.urgency==='urgent'?'urgent':r.urgency==='soon'?'soon':'normal'}">${purchaseUrgencyText(r.urgency)}</span>
+          </div>
+          <div class="pur-item-name">${r.item||''}</div>
+          <div class="pur-qty">Qty: ${r.qty||1}${r.unit?' · '+r.unit:''}${r.cost?' · Est. '+r.cost:''}</div>
+          <div class="pur-meta-info">${r.reason?'💬 '+r.reason:''}</div>
+          <div class="pur-actions">
+            <button class="pur-order-btn" onclick="markOrdered('${r.id}')">✓ Mark Ordered</button>
+            <button class="pur-dismiss-btn" onclick="dismissPurchase('${r.id}')">Dismiss</button>
+          </div>
+        </div>`).join('');
+  }
+
+  const ordSection = document.getElementById('purOrderedSection');
+  const chip = document.getElementById('purOrderedChip');
+  if (done.length > 0) {
+    ordSection.style.display = 'block';
+    chip.textContent = done.length;
+    const ordList = document.getElementById('purOrderedList');
+    ordList.innerHTML = done.map(r => `
+      <div style="background:#F4F8FE;border:1px solid #BDD0EC;border-radius:9px;padding:10px 13px;margin-bottom:8px;opacity:0.65;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <span style="font-size:13px;font-weight:700;color:var(--text);">${r.name||''}</span>
+          <span style="font-size:11px;color:var(--muted);">${timeAgo(r.timestamp)}</span>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;">${r.item||''} — Qty: ${r.qty||1}</div>
+        <div style="font-size:11px;color:var(--blue);font-weight:600;">✓ Marked as ordered</div>
+      </div>`).join('');
+  } else {
+    ordSection.style.display = 'none';
+  }
+}
+
+window._setPurchaseFilter = window.setPurchaseFilter = function(f) {
+  purchaseFilter = f;
+  document.querySelectorAll('.filter-chip[data-pf]').forEach(c => c.classList.toggle('active', c.dataset.pf===f));
+  renderPurchase();
 };
+
+window._markOrdered = window.markOrdered = async function(id) {
+  try {
+    await updateDoc(doc(db,'purchaseRequests',id), { ordered:true, orderedAt: serverTimestamp() });
+  } catch(e) { alert('Error: '+e.message); }
+};
+
+window._dismissPurchase = window.dismissPurchase = async function(id) {
+  if (!confirm('Remove this purchase request?')) return;
+  try {
+    await deleteDoc(doc(db,'purchaseRequests',id));
+  } catch(e) { alert('Error: '+e.message); }
+};
+
+// ── LOG ENTRY (dashboard) ──────────────────────────────────────
+window._selectRoom = window.selectRoom = function(id, name) {
+  currentRoom = id; currentRoomName = name;
+  document.getElementById('logFormRoomName').textContent = name;
+  document.getElementById('roomSelectorWrap').style.display = 'none';
+  document.getElementById('logFormWrap').style.display = 'block';
+};
+
+window._goBackRoom = window.goBackRoom = function() {
+  currentRoom = null; currentRoomName = null;
+  document.getElementById('roomSelectorWrap').style.display = 'block';
+  document.getElementById('logFormWrap').style.display = 'none';
+};
+
+window._submitLogEntry = window.submitLogEntry = async function() {
+  const issuedBy = document.getElementById('logIssuedBy').value.trim();
+  const reqBy = document.getElementById('logReqBy').value.trim();
+  const items = document.getElementById('logItems').value.trim();
+  const unit = document.getElementById('logUnit').value.trim();
+  if (!issuedBy||!reqBy||!items||!unit) { alert('Please fill in all required fields.'); return; }
+  if (issuedBy) localStorage.setItem('rp_manager', issuedBy);
+  try {
+    await addDoc(collection(db,'logEntries'), {
+      issuedBy, requestedBy:reqBy, items, unit,
+      room: currentRoom, roomName: currentRoomName,
+      timestamp: serverTimestamp()
+    });
+    document.getElementById('logReqBy').value='';
+    document.getElementById('logItems').value='';
+    document.getElementById('logUnit').value='';
+    alert('Entry logged!');
+  } catch(e) { alert('Error: '+e.message); }
+};
+
+// ── STATS ──────────────────────────────────────────────────────
+function updateStats() {
+  const fulfilled = supplyRequests.filter(r=>r.fulfilled).length;
+  const pending = supplyRequests.filter(r=>!r.fulfilled).length;
+  const toOrder = purchaseRequests.filter(r=>!r.ordered).length;
+  const todayEntries = logEntries.filter(e=>isToday(e.timestamp)).length;
+  setStat('statFulfilled', fulfilled);
+  setStat('statPending', pending);
+  setStat('statToOrder', toOrder);
+  setStat('statLogged', todayEntries);
+  document.getElementById('dashEntriesText').textContent = todayEntries+' entries today';
+  document.getElementById('exportTotal').textContent = logEntries.length+' total entries';
+  document.getElementById('exportToday').textContent = todayEntries+' logged today';
+}
+
+function setStat(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = val;
+  el.className = 'stat-num' + (val===0?' zero':'');
+}
+
+// ── DASHBOARD TABS ─────────────────────────────────────────────
+window._switchDashTab = window.switchDashTab = function(t) {
+  currentDashTab = t;
+  ['log','room','sub'].forEach(tab => {
+    document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.toggle('active', tab===t);
+    document.getElementById('tabLogContent').style.display = t==='log'?'block':'none';
+    document.getElementById('tabRoomContent').style.display = t==='room'?'block':'none';
+    document.getElementById('tabSubContent').style.display = t==='sub'?'block':'none';
+  });
+  if (t==='room') renderByRoom();
+  if (t==='sub') renderBySub();
+};
+// fix tab switching logic
+window._switchDashTab = window.switchDashTab = function(t) {
+  currentDashTab = t;
+  document.getElementById('tabLog').classList.toggle('active', t==='log');
+  document.getElementById('tabRoom').classList.toggle('active', t==='room');
+  document.getElementById('tabSub').classList.toggle('active', t==='sub');
+  document.getElementById('tabLogContent').style.display = t==='log'?'block':'none';
+  document.getElementById('tabRoomContent').style.display = t==='room'?'block':'none';
+  document.getElementById('tabSubContent').style.display = t==='sub'?'block':'none';
+  if (t==='room') renderByRoom();
+  if (t==='sub') renderBySub();
+};
+
+function renderByRoom() {
+  const el = document.getElementById('roomViewContent');
+  const today = logEntries.filter(e=>isToday(e.timestamp));
+  if (today.length === 0) { el.innerHTML = '<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">No entries yet today.</div>'; return; }
+  const byRoom = {};
+  today.forEach(e => { const r=e.roomName||e.room||'Unknown'; if(!byRoom[r]) byRoom[r]=[]; byRoom[r].push(e); });
+  el.innerHTML = Object.entries(byRoom).map(([room,entries]) => `
+    <div style="margin-bottom:16px;">
+      <div style="font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">${room} <span style="color:var(--muted);font-weight:400;">(${entries.length})</span></div>
+      ${entries.map(e=>`
+        <div style="background:#F9F8F6;border:1px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:12px;font-weight:600;color:var(--text);">${e.requestedBy||''}</span>
+            <span style="font-size:11px;color:var(--muted);">${timeAgo(e.timestamp)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px;">${e.items||''}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:1px;">📍 ${e.unit||''}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function renderBySub() {
+  const el = document.getElementById('subViewContent');
+  const today = logEntries.filter(e=>isToday(e.timestamp));
+  if (today.length === 0) { el.innerHTML = '<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">No entries yet today.</div>'; return; }
+  const bySub = {};
+  today.forEach(e => { const s=e.requestedBy||'Unknown'; if(!bySub[s]) bySub[s]=[]; bySub[s].push(e); });
+  el.innerHTML = Object.entries(bySub).map(([sub,entries]) => `
+    <div style="background:#F9F8F6;border:1px solid var(--border);border-radius:9px;padding:10px 13px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:14px;font-weight:700;color:var(--text);">${sub}</span>
+        <span style="background:var(--navy);color:white;font-size:11px;font-weight:800;border-radius:20px;padding:2px 9px;">${entries.length}</span>
+      </div>
+      ${entries.map(e=>`<div style="font-size:12px;color:var(--text);padding:4px 0;border-bottom:1px solid var(--border);">${e.items||''} <span style="color:var(--muted);">– ${e.roomName||e.room||''}</span></div>`).join('')}
+    </div>`).join('');
+}
+
+// ── TOGGLES ────────────────────────────────────────────────────
+window._toggleFulfilled = window.toggleFulfilled = function() {
+  const list = document.getElementById('fulfilledList');
+  const chev = document.getElementById('fulfilledChev');
+  list.classList.toggle('open');
+  chev.classList.toggle('open');
+};
+
+window._toggleOrdered = window.toggleOrdered = function() {
+  const list = document.getElementById('purOrderedList');
+  const chev = document.getElementById('purOrderedChev');
+  list.classList.toggle('open');
+  chev.classList.toggle('open');
+};
+
+window._toggleHistory = window.toggleHistory = function() {
+  const panel = document.getElementById('historyPanel');
+  const chev = document.getElementById('historyChev');
+  panel.classList.toggle('open');
+  chev.textContent = panel.classList.contains('open') ? '‹' : '›';
+};
+
+// ── SOUND ──────────────────────────────────────────────────────
+window._toggleSound = window.toggleSound = function() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundBtn');
+  const label = document.getElementById('soundLabel');
+  const icon = document.getElementById('soundIcon');
+  if (soundEnabled) {
+    btn.classList.remove('muted');
+    label.textContent = 'Sound on';
+    icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+  } else {
+    btn.classList.add('muted');
+    label.textContent = 'Muted';
+    icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+  }
+};
+
+// ── EXPORT CSV ─────────────────────────────────────────────────
+window._exportCSV = window.exportCSV = function() {
+  if (!logEntries.length) { alert('No entries to export.'); return; }
+  const rows = [['Date','Time','Room','Issued By','Requested By','Items','Unit'],...logEntries.map(e=>{
+    const d = e.timestamp?.toDate ? e.timestamp.toDate() : new Date();
+    return [d.toLocaleDateString(),d.toLocaleTimeString(),e.roomName||e.room||'',e.issuedBy||'',e.requestedBy||'',e.items||'',e.unit||''];
+  })];
+  downloadCSV(rows,'log-entries-'+new Date().toISOString().slice(0,10)+'.csv');
+};
+
+window._exportPurchaseCSV = window.exportPurchaseCSV = function() {
+  if (!purchaseRequests.length) { alert('No purchase requests to export.'); return; }
+  const rows = [['Submitted','Name','Phone','Item','Qty','Unit','Est Cost','Priority','Reason','Status'],...purchaseRequests.map(r=>{
+    const d = r.timestamp?.toDate ? r.timestamp.toDate() : new Date();
+    return [d.toLocaleString(),r.name||'',r.phone||'',r.item||'',r.qty||1,r.unit||'',r.cost||'',purchaseUrgencyText(r.urgency),r.reason||'',r.ordered?'Ordered':'Pending'];
+  })];
+  downloadCSV(rows,'purchase-requests-'+new Date().toISOString().slice(0,10)+'.csv');
+};
+
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── HELPERS ────────────────────────────────────────────────────
+function timeAgo(ts) {
+  if (!ts) return '';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const mins = Math.round((Date.now()-d)/60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins+'m ago';
+  const hrs = Math.floor(mins/60);
+  if (hrs < 24) return hrs+'h ago';
+  return Math.floor(hrs/24)+'d ago';
+}
+
+function ageMinutes(ts) {
+  if (!ts) return 0;
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return Math.floor((Date.now()-d)/60000);
+}
+
+function isToday(ts) {
+  if (!ts) return false;
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const now = new Date();
+  return d.getDate()===now.getDate()&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+}
+
+function urgencyText(u) {
+  if (u==='urgent') return 'Urgent';
+  if (u==='soon') return 'Need it soon';
+  return 'No rush';
+}
+function purchaseUrgencyText(u) {
+  if (u==='urgent') return 'Blocking work';
+  if (u==='soon') return 'Need it soon';
+  return 'Can wait';
+}
 </script>
 </body>
 </html>
